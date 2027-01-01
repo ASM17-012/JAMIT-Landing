@@ -25,7 +25,7 @@
      "화면 한 장"이 화면보다 작아진다. 대신 --edge가 env()로 그만큼을 되돌린다 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JAMIT — 각자의 연주가 하나의 합주가 되는 앱</title>
-<meta name="description" content="JAMIT(잼잇) — 각자 자기 파트만 연주해 올리면 JAMIT이 박자를 맞춰 하나의 합주 영상 '잇츠'로 이어 붙입니다. 혼자 시작해서 최대 아홉 명까지. 준비물은 휴대폰 하나.">
+<meta name="description" content="JAMIT(재밋) — 각자 자기 파트만 연주해 올리면 JAMIT이 박자를 맞춰 하나의 합주 영상 '잇츠'로 이어 붙입니다. 혼자 시작해서 최대 아홉 명까지. 준비물은 휴대폰 하나.">
 <!-- 네이버 서치어드바이저 소유 확인. 네이버는 메인(ko) 한 곳만 보므로 en/·ja/ 에는 옮기지 않는다.
      지우면 소유 확인이 풀려 사이트맵·수집 요청을 다시 해야 한다 -->
 <meta name="naver-site-verification" content="9b12fc4ca89b566cdf5feffe7005fcc49b76e329" />
@@ -79,7 +79,7 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "JAMIT",
-  "alternateName": ["잼잇", "재밋"],
+  "alternateName": ["재밋", "잼잇"],
   "url": "https://jamit.kr/",
   "logo": "https://jamit.kr/assets/apple-touch-icon.png",
   "sameAs": [
@@ -94,7 +94,7 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "JAMIT",
-  "alternateName": ["잼잇", "재밋"],
+  "alternateName": ["재밋", "잼잇"],
   "url": "https://jamit.kr/"
 }
 </script>
@@ -110,9 +110,9 @@
     })(window, document, "clarity", "script", "y19bzkhlv6");
 </script>
 
-<!-- 「녹화」 화면의 poster — 히어로 다음에 **가장 먼저 보이는 그림**이다.
-     지연 로드에 맡기면 글꼴(331KB)·영상(466KB)과 같이 나가 뒤로 밀리고, 첫 화면에서
-     한 번 내리면 기기 안이 빈 채로 나온다(2026-09-11 신고). 여기서 먼저 받아 둔다.
+<!-- 「녹화」 화면의 poster — 첫 화면이 끝난 다음 기기 안에 처음 서는 그림이다.
+     지연 로드에 맡기면 글꼴(331KB)·영상(466KB)과 같이 나가 뒤로 밀리고, 첫 화면을
+     지나 내려오면 기기 안이 빈 채로 나온다(2026-09-11 신고). 여기서 먼저 받아 둔다.
      media 로 갈라 한 벌만 받는다 — 휴대폰 780 벌 86KB, 데스크톱 1040 벌 117KB.
      영상은 preload 하지 않는다: 466KB 는 첫 그림 앞에 둘 무게가 아니고,
      poster 만 서면 화면은 이미 말이 된다 -->
@@ -144,8 +144,9 @@
 })();
 </script>
 
-<link rel="preload" as="image" href="assets/app/sm/record.jpg" media="(max-width:860px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/app/record.jpg" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/app/sm/record.jpg" media="(max-width:860px)">
+<link rel="preload" as="image" href="assets/app/record.jpg" media="(min-width:861px)">
+<link rel="preload" as="image" href="assets/app/open-g.jpg" fetchpriority="high">
 
 <!-- 폰트는 v1과 같은 파일을 그대로 쓴다 — 보관본과 자산을 나눠 쓴다 -->
 <link rel="preload" href="assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -735,6 +736,206 @@ body[data-theme="soft"]{--bg:var(--paper-2)}
   .seq{--dev-w:min(330px,30vw,32svh)}
 }
 
+/* 잇츠 → 공유 → 채팅. 잇츠는 앱 녹화, 채팅방은 앱 캡처 그대로이고, 그 위에 얹는 것
+   (눌린 하트·메뉴·시트·보낸 카드·답장)만 JAMIT-iOS 소스 값으로 그렸다.
+   채팅 마디는 여덟 장면을 담는다 — 장면 하나가 반 화면쯤이다 */
+.beat[data-steps]{min-height:calc(100vh * 4.2);min-height:calc(var(--vh0,100svh) * 4.2)}
+
+/* 캡처(440×956pt)와 같은 자로 그리고, 구멍 폭에 맞춰 통째로 줄인다(--k 는 스크립트가 준다) */
+.flow{position:absolute;left:0;top:0;width:440px;height:956px;overflow:hidden;
+  transform-origin:0 0;transform:scale(var(--k,.66));
+  --sys:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  color:#19191A;line-height:1.5;letter-spacing:0;word-break:normal}
+.flow .its{position:absolute;inset:0}
+.flow .its video{position:absolute;inset:0}
+
+/* 눌린 하트 — 녹화에 박힌 하트 캡을 같은 자리·같은 크기로 덮는다 */
+.flow .like{position:absolute;left:376.7px;top:670.7px;width:43.6px;height:43.6px;border-radius:50%;
+  background:#b6bac2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
+  display:grid;place-items:center;opacity:0;transition:opacity .12s ease}
+.flow .like svg{width:22px;height:22px;fill:#F0716C;transform:scale(.4);
+  transition:transform .34s cubic-bezier(.3,1.7,.5,1)}
+.flow.is-liked .like{opacity:1}
+.flow.is-liked .like svg{transform:scale(1)}
+
+.flow .menu{position:absolute;right:19.7px;bottom:184.8px;width:232px;padding:7px;border-radius:26px;
+  background:rgba(244,244,246,.84);
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  box-shadow:0 14px 44px rgba(0,0,0,.3),inset 0 0 0 .5px rgba(255,255,255,.55);
+  transform-origin:100% 100%;transform:scale(.18);opacity:0;
+  transition:transform .3s cubic-bezier(.25,1.25,.4,1),opacity .16s ease;
+  font-family:var(--sys)}
+.flow.is-menu .menu{transform:none;opacity:1}
+.flow .menu__it{display:flex;align-items:center;gap:13px;height:48px;padding:0 13px;border-radius:19px;
+  font-size:17px;line-height:1;letter-spacing:-.01em;color:#111;transition:background-color .1s}
+.flow .menu__it svg{width:22px;height:22px;flex:none;fill:none;stroke:#111;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.flow .menu__it.is-press{background:rgba(0,0,0,.09)}
+
+.flow .dim{position:absolute;inset:0;background:rgba(0,0,0,.2);opacity:0;transition:opacity .35s ease}
+.flow.is-sheet .dim{opacity:1}
+.flow .sheet{position:absolute;left:8px;right:8px;bottom:8px;height:472px;border-radius:40px;
+  background:#F4F2EC;overflow:hidden;box-shadow:0 -2px 30px rgba(0,0,0,.2);
+  transform:translateY(calc(100% + 24px));transition:transform .5s cubic-bezier(.22,.9,.24,1)}
+.flow.is-sheet .sheet{transform:none}
+.flow .sheet__grab{width:36px;height:5px;border-radius:3px;background:rgba(60,60,67,.3);margin:6px auto 0}
+.flow .sheet__nav{position:relative;height:52px;margin-top:5px;display:grid;place-items:center;
+  font:600 17px/1 var(--sys);letter-spacing:-.01em}
+.flow .sheet__close{position:absolute;right:14px;top:6px;height:40px;padding:0 15px;border-radius:20px;
+  background:#FDFBF8;box-shadow:0 1px 2px rgba(25,24,22,.06),0 4px 14px rgba(25,24,22,.09);
+  display:grid;place-items:center;font:500 16px/1 var(--sys)}
+.flow .sheet__search{margin:6px 16px 0;height:44px;border-radius:22px;background:rgba(118,118,128,.12);
+  display:flex;align-items:center;gap:7px;padding:0 13px;
+  font:400 17px/1 var(--sys);color:rgba(60,60,67,.6)}
+.flow .sheet__search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.flow .sheet__list{padding:12px 16px}
+.flow .sheet__lbl{font-size:13px;font-weight:600;line-height:1.3;color:#57534E;margin-bottom:6px}
+.flow .to{display:flex;align-items:center;gap:12px;padding:6px 0}
+.flow .to__name{flex:1;font-size:14px;line-height:21px;white-space:nowrap}
+.flow .send{height:32px;padding:0 16px;border-radius:16px;background:#19191A;color:#F4F2EC;
+  font-size:15px;font-weight:600;display:grid;place-items:center;transition:transform .1s,opacity .1s}
+.flow .send.is-press{transform:scale(.94);opacity:.75}
+.flow .sent{display:none;font-size:13px;line-height:32px;color:#6F6A64;padding-right:4px}
+.flow.is-sent .to--pick .send{display:none}
+.flow.is-sent .to--pick .sent{display:block}
+.flow .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 12px;border-radius:8px;
+  background:rgba(10,11,15,.85);color:#F5F0E8;font-size:13px;line-height:1.45;white-space:nowrap;
+  opacity:0;transition:opacity .18s ease}
+.flow.is-sent .toast{opacity:1}
+
+/* 얼굴 — 사진이 없는 계정은 테두리 원에 닉네임 첫 글자다(채팅 캡처와 같은 모양) */
+.flow .av{display:grid;place-items:center;border-radius:50%;border:1.2px solid #19191A;background:#F4F2EC;
+  font-weight:600;font-style:normal;line-height:1;color:#19191A}
+.flow .face{position:relative;flex:none;width:36px;height:36px}
+.flow .face > .av{width:36px;height:36px;font-size:14px}
+/* 단체방은 세 얼굴이 삼각으로 선다 — 앱의 자리 값(지름 0.52, 중심 0.5·0.26 / 0.26·0.74 / 0.74·0.74) */
+.flow .face--3 > .av{position:absolute;width:18.7px;height:18.7px;font-size:8px;border-width:1px;
+  box-shadow:0 0 0 1.5px #F4F2EC}
+.flow .face--3 > .av:nth-child(1){left:8.65px;top:0}
+.flow .face--3 > .av:nth-child(2){left:0;top:17.3px}
+.flow .face--3 > .av:nth-child(3){left:17.3px;top:17.3px}
+
+/* 채팅방 — 캡처 한 장의 위(머리·앞 대화)와 아래(입력줄)만 잘라 쓰고, 그 사이에 새 말풍선이 선다 */
+.flow .chat{position:absolute;inset:0;background:#F3F3EB;box-shadow:-12px 0 32px rgba(0,0,0,.2);
+  transform:translateX(104%);transition:transform .52s cubic-bezier(.22,.9,.24,1)}
+.flow.is-chat .chat{transform:none}
+.flow .chat__top,.flow .chat__bot{position:absolute;left:0;width:440px;overflow:hidden}
+.flow .chat__top{top:0;height:404px}
+.flow .chat__bot{bottom:0;height:94px}
+.flow .chat img{position:absolute;left:0;width:440px;height:auto;object-fit:fill;background:none}
+.flow .chat__top img{top:0}
+.flow .chat__bot img{bottom:0}
+
+.flow .time{font-size:12px;line-height:1.2;color:#6F6A64;white-space:nowrap;padding-bottom:1px}
+.flow .mine{position:absolute;right:16px;top:409.5px;display:flex;align-items:flex-end;gap:6.8px}
+.flow .card{width:268px;height:80px;border-radius:16px;background:#ECE9E0;padding:8px;
+  display:flex;align-items:center;gap:8px}
+.flow .card__th{flex:none;width:64px;height:64px;border-radius:8px;
+  background:#0A0B0F url(assets/app/thumb-its.jpg) 50%/cover no-repeat}
+.flow .card__tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.flow .card__k{font-size:12px;line-height:1.2;color:#6F6A64}
+.flow .card__t{font-size:14px;line-height:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow .card__a{font-size:12px;line-height:1.2;color:#57534E}
+
+.flow .grp{position:absolute;left:15.7px}
+.flow .grp > .av{position:absolute;left:0;top:0;width:20.7px;height:20.7px;font-size:8.5px;border-width:1.1px}
+.flow .grp__nm{display:block;margin-left:26.6px;height:14.3px;font-size:12px;line-height:14.3px;font-weight:400;color:#6F6A64}
+.flow .grp__ln{margin:3px 0 0 26.6px;display:flex;align-items:flex-end;gap:6.8px}
+.flow .bub{height:32.1px;padding:0 11.8px;border-radius:16px;background:#ECE9E0;
+  font-size:14px;line-height:32.1px;white-space:nowrap}
+
+.flow .pop{opacity:0;transform:translateY(14px)}
+.flow.is-chat .mine.pop{opacity:1;transform:none;
+  transition:opacity .35s ease .42s,transform .5s cubic-bezier(.22,.9,.24,1) .42s}
+.flow.is-r1 .g1.pop,.flow.is-r2 .g2.pop{opacity:1;transform:none;
+  transition:opacity .3s ease,transform .45s cubic-bezier(.22,.9,.24,1)}
+
+.flow .tap{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
+  background:rgba(255,255,255,.38);border:2px solid #fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.22),0 4px 16px rgba(0,0,0,.34);pointer-events:none;z-index:30;
+  opacity:0;transform:translate(var(--x,0),var(--y,0)) scale(1.4)}
+.flow .tap.is-in{opacity:1;transform:translate(var(--x,0),var(--y,0)) scale(1);
+  transition:opacity .16s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
+.flow .tap.is-in.is-down{transform:translate(var(--x,0),var(--y,0)) scale(.76);transition:transform .12s ease}
+.flow .tap::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0}
+.flow .tap.is-in.is-out::after{animation:tapRing .5s ease-out both}
+@keyframes tapRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.flow .tap.is-in.is-out{opacity:0;transition:opacity .3s ease,transform .24s ease}
+
+/* 좁은 화면에서는 채팅 설명이 두 줄이 된다(137px). 이 줄이 여덟 장면 내내 떠 있으므로
+   이 판만 글 자리를 그만큼 잡고 기기를 줄인다 — 안 그러면 기기 윗머리와 글 아래가 5px 씩 잘린다 */
+@media(max-width:560px),(max-width:600px) and (min-height:561px){
+  #more .seq{--dev-w:min(318px,82vw,calc((var(--vh0,100svh) - 222px) / 2.052))}
+  #more .feat{min-height:138px}
+}
+
+/* ── 첫 화면 — 혼자 → 합주 → 휴대폰 ──
+   첫 화면이 곧 「어떻게」 판의 맨 앞 마디다. 같은 붙박이 판 안이라
+   연주 카드가 내려앉을 휴대폰이 스크롤하는 동안 제자리에 있다 */
+#how{margin-top:calc(-1 * var(--bar))}
+.beat[data-beat="open"]{min-height:calc(100vh * 3);min-height:calc(var(--vh0,100svh) * var(--open-len,3))}
+
+.open.hero{position:absolute;inset:var(--bar) 0 0 0;z-index:6;pointer-events:none;
+  grid-template-columns:clamp(360px,38vw,580px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  justify-content:stretch;
+  transition:opacity .45s ease,visibility 0s}
+.open a{pointer-events:auto}
+.seq:not(.is-opening) .open{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.open .hero__say{opacity:var(--o-say,1);translate:0 calc((1 - var(--o-say,1)) * -24px)}
+.open .hero__cta{opacity:var(--o-cta,1)}
+.open .hero__down{opacity:var(--o-down,1)}
+.seq.is-ctaoff .open .hero__cta{visibility:hidden}
+.open .mark{background-size:calc(100% * var(--o-mark,0)) 44%}
+/* 혼자일 때 카드가 설 자리 — 크기만 잡고 그림은 없다 */
+.open__slot{justify-self:end;align-self:center;width:min(100%,640px);
+  height:min(100%,calc((var(--vh0,100svh) - var(--bar)) * .58))}
+
+/* visibility 로 감추면 제목·아코디언 버튼이 접근성 트리와 Tab 순서에서 빠진다 */
+.acc{transition:opacity .45s ease}
+.seq.is-opening .acc{opacity:0;pointer-events:none}
+.seq.is-opening .shot{opacity:0;visibility:hidden}
+.seq.is-opening .dev::after{opacity:var(--o-frame,0)}
+.seq.is-opening:not(.is-docked) .dev__scr{overflow:visible;background:transparent}
+
+.oshot{position:absolute;inset:0;z-index:4;transition:opacity .45s ease,visibility 0s}
+.seq:not(.is-opening) .oshot{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.ocard{position:absolute;left:0;top:0;overflow:hidden;transform-origin:50% 50%;will-change:transform;
+  background:var(--dark) center/cover no-repeat;
+  box-shadow:0 26px 60px rgba(25,31,40,calc(.24 * var(--o-sh,1))),0 6px 14px rgba(25,31,40,calc(.10 * var(--o-sh,1)))}
+.ocard video{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover}
+/* 기타 칸은 녹화 맨 위 칸이라 시계·알약·「…」이 얹혀 있다. 혼자 떠 있을 때는
+   왼쪽 아래 88%만 보이게 키워 두고, 휴대폰에 앉을 때 제 크기로 돌아온다 */
+.ocard--g{background-image:url(assets/app/open-g.jpg);
+  background-size:calc(100% * var(--z,1)) auto;background-position:calc(var(--cw,0px) * var(--gx,0) * -1) bottom}
+.ocard--g video{left:calc(-100% * var(--gx,0));width:calc(100% * var(--z,1));height:auto;aspect-ratio:1206/874;object-fit:fill}
+@media(min-width:861px){
+  .ocard--p{background-image:url(assets/app/open-p.jpg)}
+  .ocard--v{background-image:url(assets/app/open-v.jpg)}
+}
+@media(max-width:860px){
+  .ocard--p{background-image:url(assets/app/sm/open-p.jpg)}
+  .ocard--v{background-image:url(assets/app/sm/open-v.jpg)}
+}
+.ochip{position:absolute;left:4.4%;bottom:7%;z-index:1;display:inline-flex;align-items:baseline;gap:.45em;
+  padding:.42em .85em;border-radius:999px;white-space:nowrap;
+  font-size:clamp(11px,calc(var(--cw,330px) * .034),15px);line-height:1.2;letter-spacing:-.01em;
+  color:rgba(255,255,255,.82);background:rgba(15,17,21,.52);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:var(--o-chip,1)}
+.ochip b{font-weight:700;color:#fff}
+.oits{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:var(--o-its,0)}
+
+@media(max-width:860px){
+  .beat[data-beat="open"]{--open-len:3.4}
+  /* 붙박이 판(100dvh)을 따라가면 iOS 주소창이 접힐 때 카드 자리가 커진다 */
+  .open.hero{bottom:auto;height:calc(var(--vh0,100svh) - var(--bar));
+    grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;
+    padding:clamp(20px,calc(var(--vh0,100vh) * .034),36px) 0 45px}
+  .open .hero__say{align-self:start;translate:0 var(--o-say-y,0px)}
+  .open .hero__cta{margin-top:24px}
+  .open__slot{justify-self:center;width:min(100%,560px);height:calc(100% - 28px)}
+}
+
 /* ── 히어로 ── */
 .hero{display:grid;
   /* 히어로 제목은 108px 이라 마디보다 넓지만, 그래도 1051px 칸은 못 채운다.
@@ -746,114 +947,12 @@ body[data-theme="soft"]{--bg:var(--paper-2)}
   grid-template-columns:clamp(360px,38vw,580px) minmax(0,var(--dev-w));
   justify-content:start;
   gap:clamp(20px,3vw,56px);align-items:center}
-/* 히어로만 오른쪽으로 더 뻗는다 — 그 여백을 기기가 쓴다.
-   **왼쪽은 페이지 격자에 그대로 맞춘다**(margin-left 를 평소 여백과 같게).
-   가운데 정렬로 넓히면 제목의 왼쪽 끝이 아래 장들보다 안쪽으로 들어와 어긋난다.
-   오른쪽은 화면 끝에서 24px 만 남긴다 — 기기는 장식이라 가장자리에 가까워도 된다 */
-@media(min-width:861px){
-  .stage__in.hero{
-    margin-left:calc((100% - var(--wrap)) / 2);margin-right:0;
-    width:calc(var(--wrap) + (100% - var(--wrap)) / 2 - 24px)}
-  /* 히어로 장만 위아래 여백을 줄인다 — 엇갈려 세운 두 대가 세로를 더 쓴다
-     (1440 화면에서 쓸 수 있는 높이가 702 → 780px) */
-  main > .stage:first-child{padding-block:clamp(40px,calc(var(--vh0,100vh) * .066),80px)}
-}
 .hero h1{font-size:var(--t-hero)}
 .hero__lede{font-size:var(--t-lede);color:var(--ink-2);margin-top:24px;max-width:34ch}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
-/* ── 풍선 스티커 ── */
-main > .stage:first-child{position:relative}
-.hero__balloons{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.hero__say,.hero__box,.hero__down{z-index:2}
-/* 종이 위에선 보이지 않고, 검은 스티커가 뒤로 지날 때만 글자 윤곽을 살린다 */
-.hero__say,.hero__down b{text-shadow:0 0 2px var(--bg),0 0 5px var(--bg),0 0 10px var(--bg)}
-.hero__say .mark{text-shadow:none}
-main > .stage.is-over{cursor:grab}
-main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
-/* ── 비스듬히 겹친 두 대 ──
-   히어로 제목이 「나만의 연주가 우리의 합주로」다. 그 말이 곧 화면 둘이다 —
-   왼쪽이 혼자 녹화하는 화면, 오른쪽이 그것이 합주가 된 잇츠.
-   한 대를 반듯이 세우면 「앱 소개」지만, 두 대를 기울여 겹치면
-   「이 둘이 한 이야기」로 읽힌다.
 
-   길이는 전부 칸 폭의 비율이다 — 기기 60%, 위아래 어긋남 3%. 그래야
-   화면 크기가 바뀌어도 겹침이 같은 모양으로 남는다.
-   칸 높이 1.45 = 기울인 기기의 실제 세로다(1.3 × cos8° + 0.6 × sin8° + 어긋남) */
-/* ── 히어로의 기기 = 3D 렌더 목업 ──
-   테를 CSS 로 칠해 봤지만(사선 금속 그러데이션 + 버튼 + 그림자) 거기까지였다.
-   옆면의 두께는 면 하나를 눕혀서는 그릴 수 없다. 그래서 렌더 목업 그림을 얹고
-   그 화면 구멍에 영상을 물린다 — 기울기와 두께, 빛까지 그림이 다 가지고 있다.
-
-   구멍의 네 꼭짓점을 알파에서 실측했다(기기에 맞춰 자른 338×532 기준):
-     왼위 (116.1, 22.6)  오른위 (316.3, 14.2)
-     왼아래 (9.4, 500.0)  오른아래 (214.4, 508.6)
-   윗변을 잴 때는 **노치가 걸친 열(x 356~425)을 빼야 한다** — 노치 아래쪽이
-   화면 경계로 잡혀 윗변이 10px 쯤 내려앉고, 그만큼 영상 위에 흰 띠가 남는다.
-   위 변 200.3 / 아래 변 205.3 — 아래가 5px 넓다. **진짜 원근이 있다**는 뜻이라
-   어파인(matrix)으로 근사하면 네 번째 꼭짓점이 9px 어긋나는데, 왼쪽 테가 8px 뿐이라
-   그만큼이면 영상이 기기 밖으로 샌다. 그래서 네 점을 정확히 맞추는
-   사영변환(matrix3d)을 푼다 — 검산해 보면 네 꼭짓점 오차가 0.00px 이다.
-
-   matrix3d 의 원근 항(m14·m24)은 길이의 역수라 크기가 바뀌면 같이 바뀌어야 한다.
-   그래서 영상 칸만 **고정 px**(그림 좌표계)로 두고, 목업이 실제로 그려진 폭에 맞춘
-   배율 하나를 스크립트가 --s 로 준다. scale(s)∘H 는 H 의 결과를 s 배 한 것과 같다.
-   구멍보다 크게 물릴 때는 **네 변을 각각 2.5px 씩 바깥으로 민 뒤 다시 교차**시킨다.
-   중심에서 방사로 키우면 세로로 긴 사각형은 위아래로만 커지고 좌우는 그대로라,
-   왼쪽 가장자리에 흰 실선이 남는다 */
-/* 두 대를 나란히 세운다. 그림은 각각 기기 상자에 맞춰 잘라 뒀다(기기가 폭의 96%) —
-   빈 여백을 남기면 같은 칸에서 기기가 그만큼 작게 그려진다.
-   칸 높이 1.00 = 앞엣것(0.56 × 532/338 = 0.88)과 뒤엣것(0.46 × 598/320 + 아래로
-   민 0.14 = 1.00) 중 큰 쪽이다.
-   **위아래로 엇갈리게 두면 좌우로 더 겹칠 수 있다** — 기울어 있어 상자 모서리가
-   비어 있는 데다 세로로 14% 어긋나 있어서, 상자를 2% 겹쳐도 몸통 사이에 틈이 남는다.
-   그만큼 기기가 커진다(나란히 두면 389px 이 한계, 엇갈리면 403px).
-   칸이 오른쪽으로 더 뻗는 일은 히어로 전체(.stage__in.hero)가 맡는다 */
-.duo2{position:relative;width:100%;aspect-ratio:100/100}
-.mock{position:absolute}
-.mock__frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.mock__scr{position:absolute;left:0;top:0;z-index:1;
-  overflow:hidden;transform-origin:0 0;border-radius:11px}
-.mock__scr img,.mock__scr video{width:100%;height:100%;object-fit:cover;display:block}
-/* 잇츠 — 검은 목업(338×532). 화면 구멍은 위 실측대로 */
-.mock--its{right:0;top:0;width:56%;aspect-ratio:338/532;z-index:2}
-.mock--its .mock__scr{width:230.94px;height:502.10px;
-  transform:scale(var(--s,1))
-    matrix3d(.841749,-.039014,0,-.00014803,-.215135,.920743,0,-.00007882,0,0,1,0,114.079,20.183,0,1)}
-/* 녹화 — 파란 목업(320×598). 반대쪽으로 기울어 있어 둘이 마주 본다.
-   구멍 실측: 왼위 (26.7,13.1) 오른위 (243.7,46.0) 오른아래 (307.1,574.6) 왼아래 (83.0,560.5) */
-.mock--rec{left:0;top:14%;width:46%;aspect-ratio:320/598;z-index:1}
-.mock--rec .mock__scr{width:251.37px;height:546.50px;
-  transform:scale(var(--s,1))
-    matrix3d(.919778,.140647,0,.00014821,.097739,.968605,0,-.00007617,0,0,1,0,23.925,10.102,0,1)}
-
-/* 히어로의 기기는 .stage 의 위아래 패딩(최대 132px×2) 안에 들어가야 해서
-   시퀀스보다 한 단계 작다. 두 대가 서니 칸을 넓힌다 — 글 칸 상한을 640 으로
-   내리고, 사이 여백을 72 → 43 으로 줄이고, 오른쪽 페이지 여백을 조금 빌렸다 */
-.hero{--dev-w:min(740px,52vw,80svh)}
-
-/* ── 휴대폰 첫 화면 — 제목 하나가 화면 가운데 선다 ──
-
-   여기가 두 번 바뀌었다. 처음에는 앱 홈 화면이 뷰포트를 꽉 채운 채로 페이지가 열리고
-   스크롤하면 줄어들며 기기 안으로 들어갔다(말이 하나도 없어서 「이게 뭐지」가 됐다).
-   그다음에는 글이 먼저 오고 앱 화면이 화면 끝에 걸쳤다. 지금은 **앱 화면이 아예 없다.**
-
-   휴대폰 첫 화면은 좁다. 거기에 기기까지 세우면 제목이 화면 위쪽에 몰려 작아 보인다.
-   brandnew.daangn.com 이 그 자리를 어떻게 쓰는지 재 보니 — 제목 하나가 화면 한가운데
-   서고, 아래에 「아래로 내려보세요」와 꺾쇠뿐이다. 앱 화면은 바로 다음 장부터 계속 나온다.
-   여기서 굳이 미리 보여 줄 이유가 없다.
-
-   ↓ 로 내려가라고 말해 주는 것이 중요하다 — 화면에 제목밖에 없으면 「여기가 끝인가」로
-   읽힐 수 있다. 걸친 기기가 하던 「아래에 더 있다」를 이 꺾쇠가 대신한다 ── */
 @media(max-width:860px){
-  /* 첫 장은 **헤더를 뺀 한 화면**이다. 100dvh 로 두면 sticky 헤더가 흐름에서 차지한
-     50px 만큼 아래가 잘려, 화면 밑에 붙인 꺾쇠가 접힌 자리로 내려간다.
-     아래 45px 은 당근에서 잰 값이다(꺾쇠 밑에서 화면 끝까지) */
-  main > .stage:first-child{min-height:calc(var(--vh0,100svh) - var(--bar));
-    padding-top:clamp(20px,calc(var(--vh0,100vh) * .034),36px);padding-bottom:45px;align-content:stretch}
-  /* 위 칸(1fr)에 글이 가운데 서고, 아래 칸(auto)에 꺾쇠가 붙는다 */
-  .hero{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:0;
-    text-align:center;justify-items:center}
-  .hero__say{align-self:center}
+  .hero{gap:0;text-align:center;justify-items:center}
   /* 제목이 화면을 채운다 — 당근이 첫 화면에서 쓰는 크기가 이 급이다(383폭에서 약 45px).
      기기가 빠져 자리가 남았으므로 여기서만 키운다. 데스크톱의 --t-hero 는 그대로다.
      11.5vw 는 가장 긴 줄(「나만의 연주가」 6글자 + 사이)이 좌우 여백 안에 드는 값이다 */
@@ -865,8 +964,6 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
      같은 말을 바로 다음 장(「혼자 녹화한 연주가 합주가 되기까지」)이 이어서 한다 */
   .hero__lede{display:none}
   .hero__cta{margin-top:32px;justify-content:center}
-  /* 기울인 두 대(데스크톱)도, 반듯한 한 대도 여기서는 서지 않는다 */
-  .hero__box{display:none}
 }
 
 /* ── 눕힌 휴대폰 — 폭은 남는데 높이가 없다 ──
@@ -878,9 +975,16 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
    폭은 800 넘게 남아 있으므로 데스크톱처럼 두 칸으로 되돌리고, 첫 화면의 사이 여백을
    줄인다. 560px 을 경계로 잡은 것은 가장 큰 눕힌 휴대폰(iPhone Pro Max 가로 430)보다
    넉넉히 위이면서, 세워 든 가장 작은 기기(SE 667)보다는 아래여서다 ── */
+/* 눕힌 휴대폰의 첫 화면은 데스크톱처럼 글 | 카드 자리로 선다. 스크립트의 lying 과 같은 질의여야 한다 */
+@media(min-width:561px) and (max-width:860px) and (max-height:560px){
+  .open.hero{grid-template-columns:clamp(360px,38vw,580px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+    padding:14px 0 24px}
+  .open .hero__say{align-self:center;translate:none}
+  .open .hero__cta{margin-top:18px}
+  .open__slot{height:100%}
+  .open .hero__down{grid-column:1 / -1}
+}
 @media(max-width:860px) and (max-height:560px){
-  main > .stage:first-child{padding-top:14px;padding-bottom:24px}
-  .hero__cta{margin-top:18px}
   .hero__down{gap:10px}
   .hero__down svg{width:34px;height:14px}
   /* 판을 두 칸으로 — 글 왼쪽, 기기 오른쪽(뒤집은 판은 그 반대) */
@@ -1200,14 +1304,14 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
       JAMIT
     </a>
     <nav class="top__nav">
-      <a href="#how" class="m--hide">어떻게</a>
+      <a href="#how0" class="m--hide">어떻게</a>
       <a href="#more" class="m--hide">기능</a>
       <div class="lang" role="group" aria-label="언어">
         <a href="/" lang="ko" hreflang="ko" aria-current="page">KO</a>
         <span aria-hidden="true">·</span>
         <a href="/en/" lang="en" hreflang="en">EN</a>
         <span aria-hidden="true">·</span>
-        <a href="/ja/" lang="ja" hreflang="ja">JA</a>
+        <a href="/ja/" lang="ja" hreflang="ja">JP</a>
       </div>
       <div class="stores">
         <a class="badge" data-cta="header" href="https://apps.apple.com/kr/app/jamit-%EB%82%98%EB%A7%8C%EC%9D%98-%EC%97%B0%EC%A3%BC%EA%B0%80-%EC%9A%B0%EB%A6%AC%EC%9D%98-%ED%95%A9%EC%A3%BC%EB%A1%9C/id6801850526" target="_blank" rel="noopener"><img src="assets/app-store.webp" width="336" height="112" alt="App Store 에서 다운로드" decoding="async"></a>
@@ -1219,80 +1323,34 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
 
 <main id="top">
 
-<!-- ══════════ 히어로 ══════════ 문구는 v1 에서 그대로 왔다 -->
-<section class="stage" data-theme="paper">
-  <canvas class="hero__balloons" aria-hidden="true"></canvas>
-  <div class="stage__in hero">
-    <div class="rise hero__say">
-      <p class="kick">JAMIT</p>
-      <h1 style="margin-top:16px">나만의 연주가<br>우리의 <span class="mark">합주</span>로</h1>
-      <p class="hero__lede">
-        각자의 파트만 연주해서 올리면,<br>
-        JAMIT이 <b>하나의 합주 영상</b>으로 만들어요.
-      </p>
-      <div class="hero__cta">
-        <a class="badge" data-cta="hero" href="https://apps.apple.com/kr/app/jamit-%EB%82%98%EB%A7%8C%EC%9D%98-%EC%97%B0%EC%A3%BC%EA%B0%80-%EC%9A%B0%EB%A6%AC%EC%9D%98-%ED%95%A9%EC%A3%BC%EB%A1%9C/id6801850526" target="_blank" rel="noopener"><img src="assets/app-store.webp" width="336" height="112" alt="App Store 에서 다운로드" decoding="async"></a>
-        <a class="badge" data-cta="hero" data-store="playstore" href="https://play.google.com/store/apps/details?id=kr.jamit.app&amp;hl=ko" target="_blank" rel="noopener"><img src="assets/google-play.webp" width="379" height="112" alt="Google Play 에서 다운로드" decoding="async"></a>
-      </div>
-    </div>
-    <div class="rise hero__box">
-      <!-- 데스크톱 — 잇츠 한 대를 크게 눕힌다. 두 대(녹화 + 잇츠)를 나란히 세워
-           봤는데 둘 다 작아지고 눈 둘 곳도 갈렸다. 게다가 나란히 서면 기울기를
-           ±5° 밖에 못 준다 — 233×505 를 14° 돌리면 가로 상자가 348px 로 부풀어
-           옆엣것과 부딪는다. 녹화 화면은 바로 아래 「어떻게」 장의 첫 마디가
-           그것이라 여기서 빠져도 잃지 않는다.
-           휴대폰에서는 감춘다(거기는 반듯한 한 대가 글 아래에 걸쳐 선다) -->
-      <div class="duo2">
-        <!-- 왼쪽 뒤 — 혼자 녹화하는 화면. 사진이다(둘 다 움직이면 눈 둘 곳이 없다) -->
-        <div class="mock mock--rec" data-base="320">
-          <div class="mock__scr">
-            <picture>
-              <source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-              <img src="assets/app/hero-rec.jpg" alt="내 파트를 녹화하는 화면" decoding="async">
-            </picture>
-          </div>
-          <picture>
-            <source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-            <img class="mock__frame" src="assets/app/frame-b.png" alt="" aria-hidden="true" decoding="async">
-          </picture>
-        </div>
-        <!-- 오른쪽 앞 — 그것이 합주가 된 잇츠. 이쪽만 돈다 -->
-        <div class="mock mock--its" data-base="338">
-          <div class="mock__scr">
-            <div class="shot is-on" data-src="assets/app/hero-its.mp4">
-              <video muted loop playsinline preload="none" data-poster="assets/app/hero-its.jpg"
-                     aria-label="여러 사람의 연주가 한 화면에서 함께 재생되는 잇츠"></video>
-            </div>
-          </div>
-          <!-- 휴대폰에서는 이 판이 통째로 감춰지지만, 감춰도 그림은 받는다 —
-               그쪽에는 빈 그림을 줘서 헛으로 나가지 않게 한다 -->
-          <picture>
-            <source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-            <img class="mock__frame" src="assets/app/frame.png" alt="" aria-hidden="true" decoding="async">
-          </picture>
-        </div>
-      </div>
-    </div>
-    <!-- 아래로 내려보세요 — 휴대폰에서만 선다. 제목 하나뿐인 화면에서
-         「여기가 끝인가」로 읽히지 않게 하는 유일한 장치다 -->
-    <div class="hero__down" aria-hidden="true">
-      <b>아래로 내려보세요</b>
-      <svg viewBox="0 0 40 16" fill="none" stroke="currentColor"
-           stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2 2 20 14 38 2"/>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════════════
-     핵심 네 단계 — 기기가 붙박이고 그 옆을 글이 흐른다.
-     자료 여덟 장 중 녹화 · 트랙 조합 · 화면 배치 · 잇츠 넷은 한 줄기 이야기라
-     따로 떼어 놓지 않고 이 시퀀스로 묶었다. v1 의 .rail 이 하던 일과 같다
-     ══════════════════════════════════════════════════════════ -->
+<!-- ══════════ 어떻게 ══════════ 첫 화면(혼자 → 합주 → 휴대폰)과 핵심 네 단계가 한 붙박이 판이다.
+     녹화 · 트랙 조합 · 화면 배치 · 잇츠는 한 줄기 이야기라 한 시퀀스로 묶었다.
+     기기가 못 박히고 그 옆을 글이 흐른다 -->
 <section id="how" data-theme="paper">
-  <div class="seq">
+  <div class="seq is-opening">
     <div class="seq__pin">
+     <div class="open hero">
+      <div class="hero__say">
+        <p class="kick">JAMIT</p>
+        <h1 style="margin-top:16px">나만의 연주가<br>우리의 <span class="mark">합주</span>로</h1>
+        <p class="hero__lede">
+          각자의 파트만 연주해서 올리면,<br>
+          JAMIT이 <b>하나의 합주 영상</b>으로 만들어요.
+        </p>
+        <div class="hero__cta">
+          <a class="badge" data-cta="hero" href="https://apps.apple.com/kr/app/jamit-%EB%82%98%EB%A7%8C%EC%9D%98-%EC%97%B0%EC%A3%BC%EA%B0%80-%EC%9A%B0%EB%A6%AC%EC%9D%98-%ED%95%A9%EC%A3%BC%EB%A1%9C/id6801850526" target="_blank" rel="noopener"><img src="assets/app-store.webp" width="336" height="112" alt="App Store 에서 다운로드" decoding="async"></a>
+          <a class="badge" data-cta="hero" data-store="playstore" href="https://play.google.com/store/apps/details?id=kr.jamit.app&amp;hl=ko" target="_blank" rel="noopener"><img src="assets/google-play.webp" width="379" height="112" alt="Google Play 에서 다운로드" decoding="async"></a>
+        </div>
+      </div>
+      <div class="open__slot" aria-hidden="true"></div>
+      <div class="hero__down" aria-hidden="true">
+        <b>아래로 내려보세요</b>
+        <svg viewBox="0 0 40 16" fill="none" stroke="currentColor"
+             stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 2 20 14 38 2"/>
+        </svg>
+      </div>
+     </div>
      <div class="seq__in">
       <!-- 판 제목 — 고정이다. 문구는 초안 -->
       <div class="acc">
@@ -1342,11 +1400,15 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
       </div>
       <div class="dev">
         <div class="dev__scr">
-          <!-- shot--first — 이 한 장은 그림을 **CSS 가 바로 그린다**(아래 규칙).
-               나머지는 스크립트가 지연 로드하며 poster 를 붙이는데, 그러면 스크립트가
-               돌기 전까지 기기 안이 비어 있다. 히어로 다음 첫 화면이라 그 빈 참이
-               그대로 보인다(2026-09-11 신고: 「녹화 프레임이 늦게 채워진다」).
-               파일은 head 에서 이미 preload 하고 있어 곧바로 선다 -->
+          <div class="oshot" role="img" aria-label="세 사람의 연주가 하나의 합주 화면으로 모이는 장면">
+            <div class="ocard ocard--g"><video muted loop playsinline preload="auto" data-src="assets/app/open-g.mp4"></video><span class="ochip"><b>Minjae</b>일렉기타</span></div>
+            <div class="ocard ocard--p"><video muted loop playsinline preload="auto" data-src="assets/app/open-p.mp4"></video><span class="ochip"><b>012</b>피아노</span></div>
+            <div class="ocard ocard--v"><video muted loop playsinline preload="auto" data-src="assets/app/open-v.mp4"></video><span class="ochip"><b>윤강</b>메인보컬</span></div>
+            <video class="oits" muted loop playsinline preload="auto" data-src="assets/app/its-a.mp4"></video>
+          </div>
+          <!-- shot--first — 이 한 장은 그림을 CSS 가 바로 그린다(.shot--first 규칙).
+               나머지처럼 스크립트가 poster 를 붙이기를 기다리지 않아, 스크립트가 돌기 전에도
+               기기 안이 비지 않는다 -->
           <div class="shot shot--first is-on" data-shot="0" data-src="assets/app/record.mp4" data-genie>
             <video muted loop playsinline preload="none" data-poster="assets/app/record.jpg"
                    aria-label="내 파트를 녹화하는 화면"></video>
@@ -1417,7 +1479,8 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
          마디 하나가 아코디언 한 줄이고, 전환들(지니 · 확대 · 잇츠 넘김)이
          재는 눈금도 이것이다 -->
     <div class="seq__beats" aria-hidden="true">
-      <div class="beat" data-beat="0"></div>
+      <div class="beat" data-beat="open"></div>
+      <div class="beat" data-beat="0" id="how0"></div>
       <div class="beat" data-beat="1"></div>
       <div class="beat" data-beat="2"></div>
       <div class="beat" data-beat="3"></div>
@@ -1462,11 +1525,95 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
                  sizes="(max-width:860px) 258px, 460px"
                  alt="초대로 모인 스페이스 목록" loading="lazy" decoding="async">
           </div>
-          <div class="shot" data-shot="2">
-            <img src="assets/app/tour-chat.jpg"
-                 srcset="assets/app/sm/tour-chat.jpg 780w, assets/app/tour-chat.jpg 1040w"
-                 sizes="(max-width:860px) 258px, 460px"
-                 alt="합주 멤버들이 모인 단체 채팅방" loading="lazy" decoding="async">
+          <div class="shot" data-shot="2" data-src="assets/app/its-a.mp4">
+            <div class="flow" id="flow" role="img" aria-label="잇츠를 단체 채팅방으로 보내는 화면">
+              <div class="its">
+                <video muted loop playsinline preload="none" data-poster="assets/app/its-a.jpg"></video>
+                <div class="like">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <div class="menu">
+                  <div class="menu__it" data-press="chat">
+                    <svg viewBox="0 0 24 24"><path d="M21 3 3 10.6l7 3.4 3.4 7L21 3z"/><path d="M10 14 21 3"/></svg>
+                    채팅으로 보내기
+                  </div>
+                  <div class="menu__it">
+                    <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    링크 공유
+                  </div>
+                </div>
+                <div class="dim"></div>
+                <div class="sheet">
+                  <div class="sheet__grab"></div>
+                  <div class="sheet__nav">채팅으로 보내기<span class="sheet__close">닫기</span></div>
+                  <div class="sheet__search">
+                    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                    닉네임 검색
+                  </div>
+                  <div class="sheet__list">
+                    <div class="sheet__lbl">최근 대화</div>
+                    <div class="to to--pick">
+                      <div class="face face--3"><i class="av">하</i><i class="av">청</i><i class="av">리</i></div>
+                      <div class="to__name">목요일 밤 합주팀</div>
+                      <div class="send" data-press="send">보내기</div>
+                      <div class="sent">보냄</div>
+                    </div>
+                    <div class="to">
+                      <div class="face"><i class="av">하</i></div>
+                      <div class="to__name">하모닉스</div>
+                      <div class="send">보내기</div>
+                    </div>
+                    <div class="to">
+                      <div class="face"><i class="av">청</i></div>
+                      <div class="to__name">청음</div>
+                      <div class="send">보내기</div>
+                    </div>
+                    <div class="to">
+                      <div class="face"><i class="av">리</i></div>
+                      <div class="to__name">리버브</div>
+                      <div class="send">보내기</div>
+                    </div>
+                  </div>
+                  <div class="toast">보냈어요</div>
+                </div>
+              </div>
+
+              <div class="chat">
+                <div class="chat__top">
+                  <img data-src="assets/app/tour-chat.jpg"
+                       data-srcset="assets/app/sm/tour-chat.jpg 780w, assets/app/tour-chat.jpg 1040w"
+                       sizes="(max-width:860px) 258px, 460px" alt="" decoding="async">
+                </div>
+                <div class="mine pop">
+                  <span class="time">오후 8:49</span>
+                  <div class="card">
+                    <div class="card__th"></div>
+                    <div class="card__tx">
+                      <span class="card__k">공유된 잇츠</span>
+                      <span class="card__t">wave to earth - bad</span>
+                      <span class="card__a">Minjae</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="grp g1 pop" style="top:498.5px">
+                  <i class="av">청</i>
+                  <span class="grp__nm">청음</span>
+                  <div class="grp__ln"><span class="bub">피아노는 제가 한 번 더 올려 볼게요</span><span class="time">오후 9:05</span></div>
+                </div>
+                <div class="grp g2 pop" style="top:556px">
+                  <i class="av">하</i>
+                  <span class="grp__nm">하모닉스</span>
+                  <div class="grp__ln"><span class="bub">밴드 곡 하나 더 해요</span><span class="time">오후 9:22</span></div>
+                </div>
+                <div class="chat__bot">
+                  <img data-src="assets/app/tour-chat.jpg"
+                       data-srcset="assets/app/sm/tour-chat.jpg 780w, assets/app/tour-chat.jpg 1040w"
+                       sizes="(max-width:860px) 258px, 460px" alt="" decoding="async">
+                </div>
+              </div>
+
+              <div class="tap"></div>
+            </div>
           </div>
           <div class="shot" data-shot="3">
             <img src="assets/app/tour-my.jpg"
@@ -1506,7 +1653,7 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
     <div class="seq__beats" aria-hidden="true">
       <div class="beat" data-beat="0"></div>
       <div class="beat" data-beat="1"></div>
-      <div class="beat" data-beat="2"></div>
+      <div class="beat" data-beat="2" data-steps="8"></div>
       <div class="beat" data-beat="3"></div>
     </div>
   </div>
@@ -1680,7 +1827,7 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
 
 <footer class="wrap foot">
   <div class="foot__in">
-    <span>© JAMIT · 잼잇</span>
+    <span>© JAMIT · 재밋</span>
     <nav style="display:flex;gap:16px">
       <!-- 주소는 처리방침·약관이 쓰는 곳과 같다 -->
       <a href="mailto:support@jamit.kr" data-cta="contact">문의</a>
@@ -1828,7 +1975,8 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
        마디 1013(1.2화면), base 0.55 → 전환 380 + 정체 633
        마디 1519(1.8화면), base 0.55 → 전환 380 + 정체 1139   ← 첫 마디 */
   function beatAt(el, base){
-    if (!PHONE) return base;                 /* 데스크톱은 마디가 딱 한 화면이다 */
+    /* 데스크톱은 마디가 딱 한 화면이다 — 여러 장면을 담은 긴 마디만 역산한다 */
+    if (!PHONE && !(el && el.hasAttribute('data-steps'))) return base;
     var h = el ? el.getBoundingClientRect().height : 0;
     if (!h) return base;
     var v = 1 - (1 - base) * window.innerHeight / h;
@@ -2051,7 +2199,7 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
   document.querySelectorAll('.shot').forEach(function(s){
     var seq = s.closest('.seq');
     /* 넘김 장은 제 마디의 뒤쪽에서 쓰이므로 같은 마디를 눈금으로 쓴다.
-       마디가 없는 자리(히어로)는 제 상자가 곧 눈금이다 */
+       마디가 없는 자리는 제 상자가 곧 눈금이다 */
     var n = s.dataset.shot !== undefined ? s.dataset.shot : s.dataset.bridge;
     var el = (seq && n !== undefined && seq.querySelector('.beat[data-beat="' + n + '"]')) || s;
     var arr = ruled.get(el);
@@ -2291,11 +2439,17 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
          선이 절반 가 있는 것으로 보인다.
          판의 top 이 0 인 순간이 곧 「도착」이고, 그때가 선의 출발점이다 */
       if (rail && stack) {
-        var sr = seq.getBoundingClientRect();
-        var run = seq.offsetHeight - window.innerHeight;
-        var t = run > 0 ? -sr.top / run : 0;
+        /* 마디 길이가 서로 달라도 선이 지금 블록 옆에 서도록, 마디마다 끝의 한 화면 동안만
+           다음 블록으로 내려간다. 마디가 모두 한 화면이면 판 전체를 고르게 펴는 것과 같다 */
+        var y = -seq.getBoundingClientRect().top, vh = window.innerHeight, t = 0, end = 0;
+        for (var b = 0; b < beats.length - 1; b++) {
+          end += beats[b].offsetHeight;
+          var f = (y - (end - vh)) / vh;
+          t += f < 0 ? 0 : f > 1 ? 1 : f;
+        }
+        t /= (beats.length - 1) || 1;
         var span = stack.offsetHeight - rail.offsetHeight;
-        rail.style.top = Math.round(span * (t < 0 ? 0 : t > 1 ? 1 : t)) + 'px';
+        rail.style.top = Math.round(span * t) + 'px';
       }
       var AT = beatAt(beats[i], ATB);
       var u = (i < shots.length - 1 && p > AT) ? (p - AT) / (1 - AT) : 0;
@@ -2311,21 +2465,239 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
     onScroll();
   });
 
-  /* 목업의 화면 구멍에 영상을 맞추는 배율. matrix3d 는 그림 좌표계(338px 폭)에서
-     풀어 둔 것이라, 목업이 실제로 그려진 폭만큼 통째로 곱해 준다.
-     사영변환의 원근 항은 % 로 쓸 수 없어 이 한 줄만 스크립트가 맡는다 */
-  var mocks = [].slice.call(document.querySelectorAll('.mock'));
-  if (mocks.length) {
-    var fitMock = function(){
-      mocks.forEach(function(m){
-        var w = m.getBoundingClientRect().width;
-        var base = parseFloat(m.dataset.base) || 338;
-        if (w) m.style.setProperty('--s', (w / base).toFixed(5));
+  /* ── 잇츠 → 공유 → 채팅 ──
+     채팅 마디 하나가 여덟 장면이다: 재생 · 좋아요 · 공유 메뉴 · 받는 사람 · 보냄 · 채팅방 · 답장 둘.
+     스크롤이 손가락 구실을 한다 — 앞으로 갈 때만 누르는 자리가 먼저 뜨고, 눌린 순간에 화면이 바뀐다 */
+  (function(){
+    var scr = document.getElementById('flow');
+    var hole = scr.closest('.dev__scr'), shot = scr.closest('.shot'), seq = scr.closest('.seq');
+    var beat = seq.querySelector('.beat[data-beat="' + shot.dataset.shot + '"]');
+    var vid = scr.querySelector('video'), tap = scr.querySelector('.tap');
+    var miChat = scr.querySelector('[data-press="chat"]'), send = scr.querySelector('[data-press="send"]');
+    var ATB = parseFloat(seq.dataset.at) || 0.60;
+    var N = 8, CHAT = 5;
+    var applied = 0, wanted = 0, timers = [], pauseT = 0, chatAt = 0;
+
+    function fit(){ scr.style.setProperty('--k', hole.clientWidth / 440); }
+    new ResizeObserver(fit).observe(hole);
+    fit();
+
+    /* 채팅 캡처는 판이 가까워지면 받는다. 채팅방이 화면 밖으로 밀려나 있어
+       loading="lazy" 로 두면 열리는 순간까지 오지 않는다 */
+    var near = new IntersectionObserver(function(es){
+      if (!es.some(function(e){ return e.isIntersecting; })) return;
+      [].forEach.call(scr.querySelectorAll('img[data-src]'), function(im){
+        im.srcset = im.dataset.srcset; im.src = im.dataset.src;
       });
+      near.disconnect();
+    }, {rootMargin: Math.round(window.innerHeight * 2) + 'px 0px'});
+    near.observe(beat);
+
+    /* 요소의 한가운데를 폰 안 좌표로 — offset 은 transform 을 타지 않아 닫힌 시트에서도 맞다 */
+    function center(el){
+      var x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+      while (el && el !== scr){ x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+      return [x, y];
+    }
+    /* 하트·공유 캡은 녹화에 박혀 있어 캡처에서 잰 자리를 쓴다 */
+    var spot = {
+      1: function(){ return [398.5, 692.5]; },
+      2: function(){ return [398.5, 749.4]; },
+      3: function(){ return center(miChat); },
+      4: function(){ return center(send); }
     };
-    addEventListener('resize', fitMock, {passive:true});
-    fitMock();
-  }
+    var pressEl = { 3: miChat, 4: send };
+
+    function apply(k){
+      if (k >= CHAT && applied < CHAT) chatAt = Date.now();
+      applied = k;
+      var c = scr.classList;
+      c.toggle('is-liked', k >= 1);
+      c.toggle('is-menu', k === 2);
+      c.toggle('is-sheet', k >= 3);
+      c.toggle('is-sent', k >= 4);
+      c.toggle('is-chat', k >= CHAT);
+      c.toggle('is-r1', k >= 6);
+      c.toggle('is-r2', k >= 7);
+      clearTimeout(pauseT); pauseT = 0;
+      if (k >= CHAT) pauseT = setTimeout(function(){ pauseT = 0; vid.pause(); }, 700);
+      else if (shot.classList.contains('is-on')) play(vid);
+    }
+
+    function clearTap(){
+      timers.forEach(clearTimeout); timers = [];
+      tap.className = 'tap';
+      miChat.classList.remove('is-press'); send.classList.remove('is-press');
+    }
+
+    function go(k){
+      clearTap();
+      /* 보낸 카드(.mine)는 채팅방이 열리고 .42s 뒤에 뜬다 — 답장은 그 뒤에 와야 한다 */
+      if (!still && k > CHAT){
+        if (applied < CHAT) apply(CHAT);
+        var wait = chatAt + 800 - Date.now();
+        if (wait > 0){ timers.push(setTimeout(function(){ apply(k); }, wait)); return; }
+      }
+      if (still || k <= applied || !spot[k]){ apply(k); return; }
+      if (k > applied + 1) apply(k - 1);
+      var p = spot[k](), el = pressEl[k];
+      tap.style.setProperty('--x', p[0] + 'px');
+      tap.style.setProperty('--y', p[1] + 'px');
+      void tap.offsetWidth;
+      tap.classList.add('is-in');
+      timers.push(setTimeout(function(){ tap.classList.add('is-down'); if (el) el.classList.add('is-press'); }, 260));
+      timers.push(setTimeout(function(){ tap.classList.remove('is-down'); if (el) el.classList.remove('is-press'); apply(k); }, 400));
+      timers.push(setTimeout(function(){ tap.classList.add('is-out'); }, 560));
+    }
+
+    var onScroll = function(){
+      /* 마디의 뒤끝은 다음 화면(마이페이지)으로 넘어가는 크로스페이드 몫이다 — 그 앞까지를 여덟으로 나눈다 */
+      var p = prog(beat) / beatAt(beat, ATB);
+      var k = p <= 0 ? 0 : Math.min(N - 1, Math.floor(p * N));
+      if (k !== wanted){ wanted = k; go(k); }
+    };
+    /* 마디 감시자는 이 칸이 켜질 때마다 영상을 튼다 — 채팅방에 덮여 있으면 다시 세운다 */
+    vid.addEventListener('play', function(){ if (applied >= CHAT && !pauseT) vid.pause(); });
+    addEventListener('scroll', onScroll, {passive:true});
+    addEventListener('resize', onScroll, {passive:true});
+    onScroll();
+  })();
+
+  /* ── 첫 화면 — 혼자 → 합주 → 휴대폰 ──
+     카드 셋은 휴대폰 화면 칸(.dev__scr) 안에 살고, 칸을 넘어 날아다니다 그 자리에 앉는다.
+     기타·피아노 카드는 기기 안 잇츠와 같은 녹화를 잘라 쓴다 — 앱 화면이 덮여도 그림이 이어진다 */
+  (function(){
+    var seq = document.querySelector('#how .seq');
+    /* CSS 의 눕힌 휴대폰 첫 화면 블록과 같은 질의다. 돌리면 바뀌므로 PHONE 처럼 한 번 정해 두지 않는다 */
+    var narrow = matchMedia('(max-width:860px)');
+    var lying = matchMedia('(min-width:561px) and (max-width:860px) and (max-height:560px)');
+    var beat = seq.querySelector('.beat[data-beat="open"]');
+    var scr = seq.querySelector('.dev__scr'), slot = seq.querySelector('.open__slot');
+    var h1 = seq.querySelector('.open h1');
+    var cards = [].slice.call(seq.querySelectorAll('.ocard'));
+    var vids = cards.map(function(c){ return c.querySelector('video'); });
+    var its = seq.querySelector('.oits');
+    var AR = 1206 / 874, AR0 = 1.48, Z0 = 1 / .88, TILT = [0, 7, -8];
+
+    /* 휴대폰의 기타 카드는 세로로 길게 잘라 크게 보인다 — 작은 판으로는 흐리다 */
+    function load(v, i){ if (!v.src) v.src = PHONE && i ? smSrc(v.dataset.src) : v.dataset.src; }
+
+    function seg(t, a, b){ return t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a); }
+    function mix(a, b, k){ return a + (b - a) * k; }
+    function rmix(P, Q, k){
+      return {x:mix(P.x,Q.x,k), y:mix(P.y,Q.y,k), w:mix(P.w,Q.w,k), h:mix(P.h,Q.h,k)};
+    }
+    function run(v, on){
+      if (on) { if (v.paused) play(v); } else if (!v.paused) v.pause();
+    }
+
+    var raf = 0, sayY = 0;
+    function draw(){
+      raf = 0;
+      var vh = window.innerHeight, r = beat.getBoundingClientRect();
+      var t = -r.top / (r.height - vh / 2);
+      t = t < 0 ? 0 : t;
+      var on = t < 1;
+      seq.classList.toggle('is-opening', on);
+      if (!on) { vids.concat(its).forEach(function(v){ run(v, false); }); return; }
+      (t > 0 ? vids.concat(its) : [vids[0]]).forEach(load);
+
+      var STACK = narrow.matches && !lying.matches;
+      var S = scr.getBoundingClientRect(), L = slot.getBoundingClientRect();
+      var cw = S.width, ch = S.height / 3, gap = Math.max(8, cw * .03);
+
+      var aw = Math.min(L.width, L.height * AR0), ah = STACK ? Math.min(L.height, aw) : aw / AR0;
+      var A0 = {x: STACK ? L.left + (L.width - aw) / 2 : L.right - aw,
+                y: L.top + (L.height - ah) / 2, w: aw, h: ah};
+
+      var bw = cw, bx = S.left, by;
+      if (STACK) {
+        /* 제목은 카드와 함께 위로 밀려 나간다 — 밀린 만큼 되돌려서 제자리를 잰다 */
+        var top = h1.getBoundingClientRect().bottom - sayY + 22;
+        var hc0 = Math.min((vh - top - 20 - 2 * gap) / 3, ch * .92, (window.innerWidth - 32) / AR);
+        bw = hc0 * AR; bx = (window.innerWidth - bw) / 2; by = top;
+      }
+      var h0 = bw / AR0, hc = bw / AR;
+      if (!STACK) by = S.top + (S.height - (h0 + 2 * hc + 2 * gap)) / 2;
+      var B = [{x:bx, y:by, w:bw, h:h0},
+               {x:bx, y:by + h0 + gap, w:bw, h:hc},
+               {x:bx, y:by + h0 + hc + 2 * gap, w:bw, h:hc}];
+      /* 기운 카드가 화면 옆으로 나가면 문서 폭이 늘어난다 — 안쪽에서 출발시킨다 */
+      var wa = bw * 1.1, xr = window.innerWidth - wa * 1.1 - 8;
+      var A = [A0,
+               {x:Math.min(bx + bw * .30, xr), y:vh + 24, w:wa, h:wa / AR},
+               {x:Math.max(bx - bw * .34, 8), y:vh + 24 + hc * .5, w:wa, h:wa / AR}];
+
+      var k = [ease(seg(t, .02, .44)), ease(seg(t, .10, .47)), ease(seg(t, .17, .52))];
+      var d = ease(seg(t, .55, .68));
+      var u = its.readyState >= 2 ? (STACK ? seg(t, .71, .82) : seg(t, .69, .80)) : 0;
+      var rs = cw * .12;
+
+      cards.forEach(function(c, i){
+        var R = rmix(rmix(A[i], B[i], k[i]), {x:S.left, y:S.top + i * ch, w:cw, h:ch}, d);
+        var rc = Math.max(10, R.w * .045), ri = mix(rc, 0, d), ro = mix(rc, rs, d);
+        c.style.width = R.w.toFixed(2) + 'px';
+        c.style.height = R.h.toFixed(2) + 'px';
+        c.style.transform = 'translate3d(' + (R.x - S.left).toFixed(2) + 'px,'
+          + (R.y - S.top).toFixed(2) + 'px,0) rotate(' + (TILT[i] * (1 - k[i])).toFixed(2) + 'deg)';
+        c.style.borderRadius = i === 0 ? ro + 'px ' + ro + 'px ' + ri + 'px ' + ri + 'px'
+          : i === 2 ? ri + 'px ' + ri + 'px ' + ro + 'px ' + ro + 'px' : ri + 'px';
+        c.style.setProperty('--cw', R.w.toFixed(1) + 'px');
+      });
+      /* 세로로 긴 카드는 같은 높이를 보이면서 오른쪽(몸통·손)을 남긴다 */
+      var R0 = rmix(A[0], B[0], k[0]), f = Math.max(1, AR0 * R0.h / R0.w);
+      cards[0].style.setProperty('--z', (mix(Z0, 1, d) * f).toFixed(4));
+      cards[0].style.setProperty('--gx', (f - 1).toFixed(4));
+
+      var st = seq.style;
+      st.setProperty('--o-sh', (1 - d).toFixed(3));
+      st.setProperty('--o-chip', (1 - seg(t, .55, .62)).toFixed(3));
+      /* 세로로 든 휴대폰은 카드가 멀리서 오므로 다 앉은 뒤에 테두리가 나타난다 */
+      st.setProperty('--o-frame', (STACK ? seg(t, .645, .71) : seg(t, .57, .68)).toFixed(3));
+      /* 세로에서 가로로 돌렸을 때 남은 값을 되돌린다 */
+      sayY = STACK ? -Math.max(0, by - S.top) * d : 0;
+      st.setProperty('--o-say-y', sayY.toFixed(1) + 'px');
+      st.setProperty('--o-say', STACK ? (1 - seg(t, .55, .64)).toFixed(3) : '1');
+      st.setProperty('--o-its', u.toFixed(3));
+      st.setProperty('--o-mark', ease(seg(t, .22, .50)).toFixed(3));
+      var dn = (1 - seg(t, .03, .16)).toFixed(3);
+      st.setProperty('--o-down', dn);
+      st.setProperty('--o-cta', STACK ? dn : '1');
+      seq.classList.toggle('is-ctaoff', STACK && t >= .16);
+      seq.classList.toggle('is-docked', d >= 1);
+
+      vids.forEach(function(v, i){
+        if (u >= 1) { run(v, false); return; }
+        if (!v.paused || !v.src) return;
+        /* 앱 화면에 덮여 쉬던 카드가 다시 드러날 때 — 돌고 있는 잇츠의 시각을 따라간다 */
+        if (i < 2 && !its.paused && v.readyState >= 1) v.currentTime = its.currentTime;
+        play(v);
+      });
+      if (t > .6) {
+        /* 덮이는 순간 같은 프레임이어야 한다 — 길이가 같은 영상이라 시각만 맞추면 된다.
+           보이기 전(u = 0)에만 맞춘다. 보이는 동안 옮기면 그 한 프레임이 튄다 */
+        var len = its.duration || 0, lag = len ? (vids[0].currentTime - its.currentTime) % len : 0;
+        if (lag > len / 2) lag -= len; else if (lag < -len / 2) lag += len;
+        if (its.readyState >= 1 && (its.paused || u === 0) && Math.abs(lag) > .1)
+          its.currentTime = vids[0].currentTime;
+        if (its.paused) play(its);
+      } else run(its, false);
+    }
+    function ask(){ if (!raf) raf = requestAnimationFrame(draw); }
+    addEventListener('scroll', ask, {passive:true});
+    addEventListener('resize', ask, {passive:true});
+    addEventListener('load', ask);
+    its.addEventListener('loadeddata', ask);
+    /* 피아노는 기타와 같은 녹화에서 잘랐다 — 늦게 받아도 같은 시각에서 돌아야 잇츠가 덮을 때 이어진다 */
+    vids[1].addEventListener('loadedmetadata', function(){ vids[1].currentTime = vids[0].currentTime; });
+    document.fonts.ready.then(ask);
+    /* 마디 높이는 --vh0 을 따르는데, --vh0 은 resize 250ms 뒤에야 바뀐다 */
+    new ResizeObserver(ask).observe(beat);
+    seq.querySelector('.acc').addEventListener('focusin', function(){
+      if (seq.classList.contains('is-opening')) document.getElementById('how0').scrollIntoView();
+    });
+    draw();
+  })();
 
   /* ══════════════════════════════════════════════════════════
      ?debug=1 — 영상이 실제로 어떤 상태인지 화면에 띄운다.
@@ -2415,18 +2787,20 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
      화면 중앙선을 지나는 순간을 기준으로 삼는다(이 페이지의 다른 관찰자들과 같은 규칙).
      첫 화면에서 안 내려간 사람은 reach_how 가 없는 것으로 갈린다 */
   var seenOnce = {};
+  var reachName = new Map();
   var reachWatch = new IntersectionObserver(function(es){
     es.forEach(function(e){
-      var id = e.target.id;
+      var id = reachName.get(e.target);
       if (!e.isIntersecting || seenOnce[id]) return;
       seenOnce[id] = 1;
       tap('reach_' + id);
       reachWatch.unobserve(e.target);   /* 한 번 보냈으면 그만 본다 */
     });
   }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+  /* #how 는 첫 화면부터 시작한다 — 「어떻게」에 닿은 것은 녹화 마디(#how0)로 센다 */
   ['how','more','detail','download'].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) reachWatch.observe(el);
+    var el = document.getElementById(id === 'how' ? 'how0' : id);
+    if (el) { reachName.set(el, id); reachWatch.observe(el); }
   });
 
   /* 싱크 조율 — 화면에 들어오면 「측정 시작」을 눌렀을 때가 한 번 논다.
@@ -2554,21 +2928,6 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
       });
     }, {rootMargin:'-30% 0px -30% 0px', threshold:0}).observe(achEl);
   }
-
-  /* 히어로에서 다음 장으로 넘어가는 자리에는 전환을 두지 않는다.
-     화면이 다음 장의 녹화 화면으로 빨려 들어가는 지니를 만들어 봤다가 뺐다:
-       · **목적지가 가만있지 않는다.** 날아가는 동안 다음 장의 기기도 같이
-         올라온다(실측: 280px 스크롤 구간에 목적지가 280px 이동). 딱 들어맞는
-         순간이 없다. 아래 지니가 되는 이유는 출발지와 목적지가 **같은 붙박이
-         기기 안**이어서다 — 그 안에서는 목적지가 못 박혀 있다.
-       · **모양이 다르다.** 날아가는 것은 3D 목업에서 떼어낸 기울어진 사각형이고
-         도착지는 반듯한 화면이라, 도착 직전에 흐려서 숨길 수밖에 없었다.
-         가리지 않으면 안 되는 전환은 좋은 전환이 아니다.
-       · **새로 알려 주는 것이 없다.** 다음 장 첫 마디가 어차피 그 녹화 화면이고
-         스크롤하면 저절로 나타난다.
-     이 페이지의 전환 넷(지니 · 확대 · 잇츠 넘김 · 탭 크로스페이드)은 모두
-     「그 움직임 자체가 내용」인 자리에 있다. 여기는 그렇지 않아서 비워 둔다 */
-
 
   /* ── 지니 ──
      마디 0(녹화)의 마지막 45% 구간에서, 카메라로 찍히고 있던 화면 — 앱 UI 가
@@ -2825,375 +3184,6 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
     if(still && !AUTOPLAY_ALWAYS) return;
     var p = v.play();
     if(p && p.catch) p.catch(function(){});
-  }
-})();
-</script>
-
-<script>
-/* 풍선 스티커 — 첫 화면 로딩과 겹치지 않게 load 뒤에 받는다 */
-(function(){
-  'use strict';
-  var net = navigator.connection;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (net && net.saveData)) return;
-  if (!window.ResizeObserver) return;
-
-  var stage = document.querySelector('main > .stage:first-child');
-  function away(){ return stage.getBoundingClientRect().bottom < innerHeight / 2; }
-
-  var kinds = [
-    {src:'assets/stickers/drum.webp',   s:1.12},
-    {src:'assets/stickers/guitar.webp', s:1.2},
-    {src:'assets/stickers/piano.webp',  s:1.3},
-    {src:'assets/stickers/record.webp', s:1.0},
-    {src:'assets/stickers/notes.webp',  s:.74},
-    {src:'assets/stickers/phones.webp', s:.84}
-  ];
-
-  function boot(){
-    if (away()) return;
-    var images = Promise.all(kinds.map(function(k){
-      var im = new Image();
-      im.src = k.src;
-      return im.decode().then(function(){ k.img = im; }, function(){});
-    }));
-    var s = document.createElement('script');
-    s.src = 'assets/vendor/matter-0.19.0.min.js';
-    s.onload = function(){ images.then(balloons); };
-    document.head.appendChild(s);
-  }
-  if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
-
-  function balloons(){
-    var M = window.Matter, Bod = M.Bodies, Body = M.Body, Comp = M.Composite;
-    var cv = stage.querySelector('.hero__balloons'), ctx = cv.getContext('2d');
-    var SKIP = 'a,button,.hero__cta,.hero__box,.hero__down';
-    var P = {lift:-.5, bounce:.12, friction:.2, airDrag:.03, density:.0008,
-      spring:.1, damping:.09, hitGain:.008, hitMax:.03};
-    var STEP = 1000 / 60, MAXV = 42, DEPTH = 320, BASE_MAX = 120, SIZE_LO = .86, SIZE_HI = 1.12;
-
-    kinds = kinds.filter(function(k){ return k.img; });
-    if (!kinds.length || away()) return;
-
-    var engine = M.Engine.create(), world = engine.world;
-    engine.gravity.y = P.lift;
-    /* matter 0.19 적분식의 종단 속도 — 처음부터 이 속도로 띄워야 튀어나왔다 느려지지 않는다 */
-    var RISE = -P.lift * engine.gravity.scale * STEP * STEP / P.airDrag;
-
-    var W = 0, H = 0, dpr = 1, walls = [], items = [], queue = [];
-    var drag = null, mouse = null, running = false, visible = true, raf = 0, last = 0, acc = 0, lerp = 0, simT = 0;
-
-    function cross(o, a, b){ return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }
-    function chain(c, p){
-      while (c.length > 1 && cross(c[c.length - 2], c[c.length - 1], p) <= 0) c.pop();
-      c.push(p);
-    }
-
-    /* 사각형 몸체면 기울어진 기타 사이에 빈 틈이 뜬다 */
-    function shape(k){
-      var n = 96, im = k.img, r = im.naturalWidth / im.naturalHeight;
-      var w = r >= 1 ? n : Math.round(n * r), h = r >= 1 ? Math.round(n / r) : n;
-      var c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      var g = c.getContext('2d');
-      g.drawImage(im, 0, 0, w, h);
-      var d = g.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h), pts = [], x, y, i;
-      for (y = 0; y < h; y++) {
-        var L = -1, R = -1;
-        for (x = 0; x < w; x++) {
-          a[y * w + x] = d[(y * w + x) * 4 + 3];
-          if (a[y * w + x] > 60) { if (L < 0) L = x; R = x; }
-        }
-        if (L >= 0) pts.push({x:L, y:y}, {x:R + 1, y:y}, {x:L, y:y + 1}, {x:R + 1, y:y + 1});
-      }
-      pts.sort(function(p, q){ return p.x - q.x || p.y - q.y; });
-      var lo = [], up = [];
-      for (i = 0; i < pts.length; i++) chain(lo, pts[i]);
-      for (i = pts.length - 1; i >= 0; i--) chain(up, pts[i]);
-      var hl = lo.slice(0, -1).concat(up.slice(0, -1));
-      while (hl.length > 14) {
-        var mi = 0, ma = Infinity;
-        for (i = 0; i < hl.length; i++) {
-          var ar = Math.abs(cross(hl[(i - 1 + hl.length) % hl.length], hl[i], hl[(i + 1) % hl.length]));
-          if (ar < ma) { ma = ar; mi = i; }
-        }
-        hl.splice(mi, 1);
-      }
-      k.hull = hl.map(function(q){ return {x:q.x / w - .5, y:q.y / h - .5}; });
-      k.mask = {a:a, w:w, h:h};
-      k.ar = im.naturalHeight / im.naturalWidth;
-    }
-
-    /* 매 프레임 shadowBlur 를 쓰면 사파리가 버벅인다 — 가장 크게 그려질 크기로 미리 굽는다 */
-    function bake(k){
-      var w = Math.round(BASE_MAX * SIZE_HI * k.s * dpr), h = Math.round(w * k.ar), px = Math.max(w, h);
-      var pad = Math.round(px * .09), m = Math.max(w, h);
-      var s = document.createElement('canvas');
-      s.width = w; s.height = h;
-      var gs = s.getContext('2d');
-      gs.drawImage(k.img, 0, 0, w, h);
-      gs.globalCompositeOperation = 'source-atop';
-      var hi = gs.createRadialGradient(w * .34, h * .28, 0, w * .34, h * .28, m * .62);
-      hi.addColorStop(0, 'rgba(255,255,255,.5)');
-      hi.addColorStop(.45, 'rgba(255,255,255,.1)');
-      hi.addColorStop(1, 'rgba(255,255,255,0)');
-      gs.fillStyle = hi; gs.fillRect(0, 0, w, h);
-      var sh = gs.createRadialGradient(w * .6, h * .7, m * .12, w * .6, h * .7, m * .78);
-      sh.addColorStop(0, 'rgba(20,26,40,0)');
-      sh.addColorStop(1, 'rgba(20,26,40,.38)');
-      gs.fillStyle = sh; gs.fillRect(0, 0, w, h);
-      var sp = gs.createRadialGradient(w * .3, h * .22, 0, w * .3, h * .22, m * .1);
-      sp.addColorStop(0, 'rgba(255,255,255,.9)');
-      sp.addColorStop(1, 'rgba(255,255,255,0)');
-      gs.fillStyle = sp; gs.fillRect(0, 0, w, h);
-      var b = document.createElement('canvas');
-      b.width = w + pad * 2; b.height = h + pad * 2;
-      var gb = b.getContext('2d');
-      gb.shadowColor = 'rgba(26,31,43,.2)'; gb.shadowBlur = pad * .8; gb.shadowOffsetY = pad * .45;
-      gb.drawImage(s, pad, pad);
-      k.tex = {img:b, pad:pad, w:w, h:h};
-    }
-
-    function base(){
-      var narrow = matchMedia('(max-width:860px)').matches;
-      return Math.min(Math.max(W * (narrow ? .25 : .068), 84), narrow ? 118 : BASE_MAX, H * .14);
-    }
-
-    function make(k, x, y){
-      var w = base() * k.s * (SIZE_LO + Math.random() * (SIZE_HI - SIZE_LO)), h = w * k.ar;
-      var verts = k.hull.map(function(p){ return {x:p.x * w, y:p.y * h}; });
-      var cen = M.Vertices.centre(verts);
-      var b = Bod.fromVertices(x, y, [verts], {restitution:P.bounce, friction:P.friction,
-        frictionAir:P.airDrag, density:P.density});
-      var it = {k:k, b:b, w:w, h:h, cx:-cen.x, cy:-cen.y, a:0, va:0, phi:0};
-      b.plugin.it = it;
-      return it;
-    }
-
-    function fit(b){
-      var o = b.bounds, dx = Math.max(0, 6 - o.min.x) - Math.max(0, o.max.x - (W - 6));
-      var dy = Math.min(0, H + DEPTH - 6 - o.max.y);
-      if (dx || dy) Body.translate(b, {x:dx, y:dy});
-    }
-
-    /* 바닥은 아래로 던진 스티커를 받는 자리라 화면 밖에 둔다 */
-    function build(){
-      var r = stage.getBoundingClientRect();
-      W = r.width; H = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      if (walls.length) Comp.remove(world, walls);
-      var T = 400, o = {isStatic:true, friction:.6, restitution:.1}, bot = H + DEPTH, top = -H;
-      walls = [
-        Bod.rectangle(W / 2, bot + T / 2, W + T * 2, T, o),
-        Bod.rectangle(-T / 2, (top + bot) / 2, T, bot - top, o),
-        Bod.rectangle(W + T / 2, (top + bot) / 2, T, bot - top, o)
-      ];
-      Comp.add(world, walls);
-      items.forEach(function(it){ fit(it.b); });
-    }
-
-    function shuffle(a){
-      for (var i = a.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1)), x = a[i];
-        a[i] = a[j]; a[j] = x;
-      }
-      return a;
-    }
-
-    function launch(){
-      var seq = shuffle(kinds.slice()), n = seq.length, slots = [];
-      for (var i = 0; i < n; i++) slots.push(i);
-      shuffle(slots);
-      seq.forEach(function(k, i){
-        queue.push({k:k, x:(slots[i] + .25 + Math.random() * .5) / n, at:300 + i * 200 + Math.random() * 120});
-      });
-    }
-
-    /* 겹친 채 넣으면 matter 가 서로 튕겨 낸다 — 앞 풍선이 비킬 때까지 기다린다 */
-    function spawn(q){
-      if (!q.it) {
-        var bs = base() * q.k.s;
-        q.it = make(q.k, Math.min(Math.max(q.x * W, bs / 2), W - bs / 2), H + bs / 2 + Math.random() * 60);
-        Body.setAngle(q.it.b, (Math.random() - .5) * .6);
-      }
-      var bb = q.it.b.bounds;
-      if (bb.min.y < H) Body.translate(q.it.b, {x:0, y:H + 2 - bb.min.y});
-      fit(q.it.b);
-      if (items.some(function(o){ return M.Bounds.overlaps(o.b.bounds, bb); })) return false;
-      Body.setVelocity(q.it.b, {x:(Math.random() - .5) * .3, y:-RISE});
-      Comp.add(world, q.it.b);
-      items.push(q.it);
-      return true;
-    }
-
-    M.Events.on(engine, 'collisionStart', function(e){
-      e.pairs.forEach(function(p){
-        var A = p.bodyA.parent, B = p.bodyB.parent, n = p.collision.normal;
-        var sp = Math.abs((A.velocity.x - B.velocity.x) * n.x + (A.velocity.y - B.velocity.y) * n.y);
-        if (sp < 1.5) return;
-        [A, B].forEach(function(x){
-          var it = x.plugin.it;
-          if (!it || (drag && drag.it === it)) return;
-          it.phi = Math.atan2(n.y, n.x);
-          it.va -= Math.min(sp * P.hitGain, P.hitMax);
-        });
-      });
-    });
-
-    function wobble(it){
-      var tgt = 0, b = it.b;
-      if (drag && drag.it === it) {
-        var v = b.velocity, sp = Math.hypot(v.x, v.y);
-        if (sp > .6) { tgt = Math.min(sp * .004, .08); it.phi = Math.atan2(v.y, v.x); }
-      }
-      it.va += -P.spring * (it.a - tgt) - P.damping * it.va;
-      it.a += it.va;
-      if (Math.abs(it.a) < 1e-4 && Math.abs(it.va) < 1e-4) it.a = it.va = 0;
-    }
-
-    function step(){
-      simT += STEP;
-      while (queue.length && queue[0].at <= simT && spawn(queue[0])) queue.shift();
-      M.Engine.update(engine, STEP);
-      items = items.filter(function(it){
-        var b = it.b, gone = b.bounds.max.y < -8 || b.bounds.min.y > H + DEPTH;
-        if (gone && !(drag && drag.it === it)) { Comp.remove(world, b); return false; }
-        var v = b.velocity, sp = Math.hypot(v.x, v.y);
-        if (sp > MAXV) Body.setVelocity(b, {x:v.x * MAXV / sp, y:v.y * MAXV / sp});
-        wobble(it);
-        return true;
-      });
-    }
-
-    /* 고정 스텝 사이는 속도로 메워 그린다 — 90·120Hz 화면에서 계단처럼 끊겨 보이지 않게 */
-    function draw(t){
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      items.forEach(function(it){
-        var b = it.b, tx = it.k.tex, s = it.w / tx.w;
-        var x = b.position.x + b.velocity.x * t, y = b.position.y + b.velocity.y * t;
-        if (y - Math.max(it.w, it.h) > H) return;
-        ctx.save();
-        ctx.translate(x, y);
-        if (it.a) { ctx.rotate(it.phi); ctx.scale(1 + it.a, 1 - it.a * .85); ctx.rotate(-it.phi); }
-        ctx.rotate(b.angle + b.angularVelocity * t);
-        ctx.translate(it.cx, it.cy);
-        ctx.drawImage(tx.img, -(tx.w / 2 + tx.pad) * s, -(tx.h / 2 + tx.pad) * s, tx.img.width * s, tx.img.height * s);
-        ctx.restore();
-      });
-    }
-
-    function pt(e){
-      var r = stage.getBoundingClientRect();
-      return {x:(e.clientX - r.left) * W / r.width, y:(e.clientY - r.top) * H / r.height};
-    }
-
-    /* 껍질이 아니라 그림의 알파로 가른다 — 헤드폰 구멍이나 기타 넥 옆을 쓸면 스크롤이 돼야 한다 */
-    function inside(it, p){
-      var b = it.b, o = b.bounds, ox = b.velocity.x * lerp, oy = b.velocity.y * lerp;
-      if (p.x < o.min.x + ox || p.x > o.max.x + ox || p.y < o.min.y + oy || p.y > o.max.y + oy) return false;
-      var ang = b.angle + b.angularVelocity * lerp, c = Math.cos(ang), s = Math.sin(ang);
-      var dx = p.x - b.position.x - ox, dy = p.y - b.position.y - oy;
-      var m = it.k.mask;
-      var u = Math.floor(((dx * c + dy * s - it.cx) / it.w + .5) * m.w);
-      var v = Math.floor(((dy * c - dx * s - it.cy) / it.h + .5) * m.h);
-      return u >= 0 && v >= 0 && u < m.w && v < m.h && m.a[v * m.w + u] > 60;
-    }
-    function pick(p){
-      for (var i = items.length - 1; i >= 0; i--) if (inside(items[i], p)) return items[i];
-      return null;
-    }
-
-    function frame(now){
-      raf = 0;
-      acc += Math.min(now - (last || now), 50); last = now;
-      var n = 0;
-      while (acc >= STEP && n < 4) { step(); acc -= STEP; n++; }
-      if (n === 4) acc = 0;
-      lerp = acc / STEP;
-      draw(lerp);
-      if (mouse) {
-        var el = document.elementFromPoint(mouse.clientX, mouse.clientY);
-        stage.classList.toggle('is-over', !!el && !el.closest(SKIP) && !!pick(pt(mouse)));
-      }
-      if (!items.length && !queue.length && !drag) return finish();
-      raf = requestAnimationFrame(frame);
-    }
-    function wake(){
-      if (running || !visible) return;
-      running = true; last = 0; acc = 0;
-      raf = requestAnimationFrame(frame);
-    }
-    function sleep(){ running = false; cancelAnimationFrame(raf); raf = 0; }
-
-    var off = new AbortController(), on = {signal:off.signal};
-
-    /* 다시 띄우는 일이 없으니 리스너·캔버스·그림을 전부 놓는다 */
-    function finish(){
-      running = false;
-      off.abort(); io.disconnect(); ro.disconnect();
-      stage.classList.remove('is-over', 'is-grab');
-      cv.width = cv.height = 0;
-      kinds = [];
-    }
-
-    function drop(e){
-      if (!drag || e.pointerId !== drag.id) return;
-      Comp.remove(world, drag.con);
-      drag = null;
-      stage.classList.remove('is-grab');
-      wake();
-    }
-
-    build();
-    kinds.forEach(function(k){ shape(k); bake(k); });
-    launch();
-
-    stage.addEventListener('pointerdown', function(e){
-      if (drag || e.button > 0 || e.target.closest(SKIP)) return;
-      var p = pt(e), it = pick(p);
-      if (!it) return;
-      e.preventDefault();
-      stage.setPointerCapture(e.pointerId);
-      items.splice(items.indexOf(it), 1); items.push(it);
-      var b = it.b;
-      var con = M.Constraint.create({pointA:p, bodyB:b, pointB:{x:p.x - b.position.x, y:p.y - b.position.y},
-        stiffness:.2, damping:.1, length:0});
-      Comp.add(world, con);
-      drag = {it:it, con:con, id:e.pointerId};
-      stage.classList.add('is-grab');
-      wake();
-    }, on);
-    /* 포인터 이벤트로는 스크롤을 못 막는다(touch-action 소관) — 비수동 touchstart 에서만 막힌다 */
-    stage.addEventListener('touchstart', function(e){
-      if (e.touches.length === 1 && !e.target.closest(SKIP) && pick(pt(e.touches[0]))) e.preventDefault();
-    }, {passive:false, signal:off.signal});
-    stage.addEventListener('pointermove', function(e){
-      if (e.pointerType === 'mouse') mouse = {clientX:e.clientX, clientY:e.clientY};
-      if (drag && e.pointerId === drag.id) {
-        var p = pt(e);
-        drag.con.pointA.x = p.x;
-        drag.con.pointA.y = Math.min(p.y, H + DEPTH / 2);
-      }
-    }, on);
-    stage.addEventListener('pointerup', drop, on);
-    stage.addEventListener('pointercancel', drop, on);
-    stage.addEventListener('lostpointercapture', drop, on);
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) sleep(); else wake(); }, on);
-
-    var io = new IntersectionObserver(function(es){
-      visible = es[es.length - 1].isIntersecting;
-      if (visible) wake(); else sleep();
-    });
-    /* 인앱 브라우저는 스크롤 중에 웹뷰 폭을 몇 px 씩 흔든다 — 회전·창 크기 조절만 받는다 */
-    var ro = new ResizeObserver(function(){
-      var r = stage.getBoundingClientRect();
-      if (Math.abs(r.width - W) < 40 && Math.abs(r.height - H) < 40) return;
-      build(); draw(0); wake();
-    });
-    io.observe(stage);
-    ro.observe(stage, {box:'border-box'});
-    wake();
   }
 })();
 </script>

@@ -49,8 +49,9 @@
 })();
 </script>
 
-<link rel="preload" as="image" href="../assets/app/sm/record.jpg" media="(max-width:860px)" fetchpriority="high">
-<link rel="preload" as="image" href="../assets/app/record.jpg" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="../assets/app/sm/record.jpg" media="(max-width:860px)">
+<link rel="preload" as="image" href="../assets/app/record.jpg" media="(min-width:861px)">
+<link rel="preload" as="image" href="../assets/app/open-g.jpg" fetchpriority="high">
 
 <link rel="preload" href="../assets/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jetbrains-mono-latin.woff2" crossorigin>
@@ -349,58 +350,212 @@ body[data-theme="soft"]{--bg:var(--paper-2)}
   .seq{--dev-w:min(330px,30vw,32svh)}
 }
 
+.beat[data-steps]{min-height:calc(100vh * 4.2);min-height:calc(var(--vh0,100svh) * 4.2)}
+
+.flow{position:absolute;left:0;top:0;width:440px;height:956px;overflow:hidden;
+  transform-origin:0 0;transform:scale(var(--k,.66));
+  --sys:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  color:#19191A;line-height:1.5;letter-spacing:0;word-break:normal}
+.flow .its{position:absolute;inset:0}
+.flow .its video{position:absolute;inset:0}
+
+.flow .like{position:absolute;left:376.7px;top:670.7px;width:43.6px;height:43.6px;border-radius:50%;
+  background:#b6bac2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
+  display:grid;place-items:center;opacity:0;transition:opacity .12s ease}
+.flow .like svg{width:22px;height:22px;fill:#F0716C;transform:scale(.4);
+  transition:transform .34s cubic-bezier(.3,1.7,.5,1)}
+.flow.is-liked .like{opacity:1}
+.flow.is-liked .like svg{transform:scale(1)}
+
+.flow .menu{position:absolute;right:19.7px;bottom:184.8px;width:232px;padding:7px;border-radius:26px;
+  background:rgba(244,244,246,.84);
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+  box-shadow:0 14px 44px rgba(0,0,0,.3),inset 0 0 0 .5px rgba(255,255,255,.55);
+  transform-origin:100% 100%;transform:scale(.18);opacity:0;
+  transition:transform .3s cubic-bezier(.25,1.25,.4,1),opacity .16s ease;
+  font-family:var(--sys)}
+.flow.is-menu .menu{transform:none;opacity:1}
+.flow .menu__it{display:flex;align-items:center;gap:13px;height:48px;padding:0 13px;border-radius:19px;
+  font-size:17px;line-height:1;letter-spacing:-.01em;color:#111;transition:background-color .1s}
+.flow .menu__it svg{width:22px;height:22px;flex:none;fill:none;stroke:#111;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.flow .menu__it.is-press{background:rgba(0,0,0,.09)}
+
+.flow .dim{position:absolute;inset:0;background:rgba(0,0,0,.2);opacity:0;transition:opacity .35s ease}
+.flow.is-sheet .dim{opacity:1}
+.flow .sheet{position:absolute;left:8px;right:8px;bottom:8px;height:472px;border-radius:40px;
+  background:#F4F2EC;overflow:hidden;box-shadow:0 -2px 30px rgba(0,0,0,.2);
+  transform:translateY(calc(100% + 24px));transition:transform .5s cubic-bezier(.22,.9,.24,1)}
+.flow.is-sheet .sheet{transform:none}
+.flow .sheet__grab{width:36px;height:5px;border-radius:3px;background:rgba(60,60,67,.3);margin:6px auto 0}
+.flow .sheet__nav{position:relative;height:52px;margin-top:5px;display:grid;place-items:center;
+  font:600 17px/1 var(--sys);letter-spacing:-.01em}
+.flow .sheet__close{position:absolute;right:14px;top:6px;height:40px;padding:0 15px;border-radius:20px;
+  background:#FDFBF8;box-shadow:0 1px 2px rgba(25,24,22,.06),0 4px 14px rgba(25,24,22,.09);
+  display:grid;place-items:center;font:500 16px/1 var(--sys)}
+.flow .sheet__search{margin:6px 16px 0;height:44px;border-radius:22px;background:rgba(118,118,128,.12);
+  display:flex;align-items:center;gap:7px;padding:0 13px;
+  font:400 17px/1 var(--sys);color:rgba(60,60,67,.6)}
+.flow .sheet__search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.flow .sheet__list{padding:12px 16px}
+.flow .sheet__lbl{font-size:13px;font-weight:600;line-height:1.3;color:#57534E;margin-bottom:6px}
+.flow .to{display:flex;align-items:center;gap:12px;padding:6px 0}
+.flow .to__name{flex:1;font-size:14px;line-height:21px;white-space:nowrap}
+.flow .send{height:32px;padding:0 16px;border-radius:16px;background:#19191A;color:#F4F2EC;
+  font-size:15px;font-weight:600;display:grid;place-items:center;transition:transform .1s,opacity .1s}
+.flow .send.is-press{transform:scale(.94);opacity:.75}
+.flow .sent{display:none;font-size:13px;line-height:32px;color:#6F6A64;padding-right:4px}
+.flow.is-sent .to--pick .send{display:none}
+.flow.is-sent .to--pick .sent{display:block}
+.flow .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 12px;border-radius:8px;
+  background:rgba(10,11,15,.85);color:#F5F0E8;font-size:13px;line-height:1.45;white-space:nowrap;
+  opacity:0;transition:opacity .18s ease}
+.flow.is-sent .toast{opacity:1}
+
+.flow .av{display:grid;place-items:center;border-radius:50%;border:1.2px solid #19191A;background:#F4F2EC;
+  font-weight:600;font-style:normal;line-height:1;color:#19191A}
+.flow .face{position:relative;flex:none;width:36px;height:36px}
+.flow .face > .av{width:36px;height:36px;font-size:14px}
+.flow .face--3 > .av{position:absolute;width:18.7px;height:18.7px;font-size:8px;border-width:1px;
+  box-shadow:0 0 0 1.5px #F4F2EC}
+.flow .face--3 > .av:nth-child(1){left:8.65px;top:0}
+.flow .face--3 > .av:nth-child(2){left:0;top:17.3px}
+.flow .face--3 > .av:nth-child(3){left:17.3px;top:17.3px}
+
+.flow .chat{position:absolute;inset:0;background:#F3F3EB;box-shadow:-12px 0 32px rgba(0,0,0,.2);
+  transform:translateX(104%);transition:transform .52s cubic-bezier(.22,.9,.24,1)}
+.flow.is-chat .chat{transform:none}
+.flow .chat__top,.flow .chat__bot{position:absolute;left:0;width:440px;overflow:hidden}
+.flow .chat__top{top:0;height:404px}
+.flow .chat__bot{bottom:0;height:94px}
+.flow .chat img{position:absolute;left:0;width:440px;height:auto;object-fit:fill;background:none}
+.flow .chat__top img{top:0}
+.flow .chat__bot img{bottom:0}
+
+.flow .time{font-size:12px;line-height:1.2;color:#6F6A64;white-space:nowrap;padding-bottom:1px}
+.flow .mine{position:absolute;right:16px;top:409.5px;display:flex;align-items:flex-end;gap:6.8px}
+.flow .card{width:268px;height:80px;border-radius:16px;background:#ECE9E0;padding:8px;
+  display:flex;align-items:center;gap:8px}
+.flow .card__th{flex:none;width:64px;height:64px;border-radius:8px;
+  background:#0A0B0F url(../assets/app/thumb-its.jpg) 50%/cover no-repeat}
+.flow .card__tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.flow .card__k{font-size:12px;line-height:1.2;color:#6F6A64}
+.flow .card__t{font-size:14px;line-height:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow .card__a{font-size:12px;line-height:1.2;color:#57534E}
+
+.flow .grp{position:absolute;left:15.7px}
+.flow .grp > .av{position:absolute;left:0;top:0;width:20.7px;height:20.7px;font-size:8.5px;border-width:1.1px}
+.flow .grp__nm{display:block;margin-left:26.6px;height:14.3px;font-size:12px;line-height:14.3px;font-weight:400;color:#6F6A64}
+.flow .grp__ln{margin:3px 0 0 26.6px;display:flex;align-items:flex-end;gap:6.8px}
+.flow .bub{height:32.1px;padding:0 11.8px;border-radius:16px;background:#ECE9E0;
+  font-size:14px;line-height:32.1px;white-space:nowrap}
+
+.flow .pop{opacity:0;transform:translateY(14px)}
+.flow.is-chat .mine.pop{opacity:1;transform:none;
+  transition:opacity .35s ease .42s,transform .5s cubic-bezier(.22,.9,.24,1) .42s}
+.flow.is-r1 .g1.pop,.flow.is-r2 .g2.pop{opacity:1;transform:none;
+  transition:opacity .3s ease,transform .45s cubic-bezier(.22,.9,.24,1)}
+
+.flow .tap{position:absolute;left:0;top:0;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
+  background:rgba(255,255,255,.38);border:2px solid #fff;
+  box-shadow:0 0 0 1px rgba(0,0,0,.22),0 4px 16px rgba(0,0,0,.34);pointer-events:none;z-index:30;
+  opacity:0;transform:translate(var(--x,0),var(--y,0)) scale(1.4)}
+.flow .tap.is-in{opacity:1;transform:translate(var(--x,0),var(--y,0)) scale(1);
+  transition:opacity .16s ease,transform .24s cubic-bezier(.2,.8,.2,1)}
+.flow .tap.is-in.is-down{transform:translate(var(--x,0),var(--y,0)) scale(.76);transition:transform .12s ease}
+.flow .tap::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0}
+.flow .tap.is-in.is-out::after{animation:tapRing .5s ease-out both}
+@keyframes tapRing{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+.flow .tap.is-in.is-out{opacity:0;transition:opacity .3s ease,transform .24s ease}
+
+@media(max-width:560px),(max-width:600px) and (min-height:561px){
+  #more .seq{--dev-w:min(318px,82vw,calc((var(--vh0,100svh) - 222px) / 2.052))}
+  #more .feat{min-height:138px}
+}
+
+#how{margin-top:calc(-1 * var(--bar))}
+.beat[data-beat="open"]{min-height:calc(100vh * 3);min-height:calc(var(--vh0,100svh) * var(--open-len,3))}
+
+.open.hero{position:absolute;inset:var(--bar) 0 0 0;z-index:6;pointer-events:none;
+  grid-template-columns:clamp(360px,38vw,580px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+  justify-content:stretch;
+  transition:opacity .45s ease,visibility 0s}
+.open a{pointer-events:auto}
+.seq:not(.is-opening) .open{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.open .hero__say{opacity:var(--o-say,1);translate:0 calc((1 - var(--o-say,1)) * -24px)}
+.open .hero__cta{opacity:var(--o-cta,1)}
+.open .hero__down{opacity:var(--o-down,1)}
+.seq.is-ctaoff .open .hero__cta{visibility:hidden}
+.open .mark{background-size:calc(100% * var(--o-mark,0)) 44%}
+.open__slot{justify-self:end;align-self:center;width:min(100%,640px);
+  height:min(100%,calc((var(--vh0,100svh) - var(--bar)) * .58))}
+
+.acc{transition:opacity .45s ease}
+.seq.is-opening .acc{opacity:0;pointer-events:none}
+.seq.is-opening .shot{opacity:0;visibility:hidden}
+.seq.is-opening .dev::after{opacity:var(--o-frame,0)}
+.seq.is-opening:not(.is-docked) .dev__scr{overflow:visible;background:transparent}
+
+.oshot{position:absolute;inset:0;z-index:4;transition:opacity .45s ease,visibility 0s}
+.seq:not(.is-opening) .oshot{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.ocard{position:absolute;left:0;top:0;overflow:hidden;transform-origin:50% 50%;will-change:transform;
+  background:var(--dark) center/cover no-repeat;
+  box-shadow:0 26px 60px rgba(25,31,40,calc(.24 * var(--o-sh,1))),0 6px 14px rgba(25,31,40,calc(.10 * var(--o-sh,1)))}
+.ocard video{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover}
+.ocard--g{background-image:url(../assets/app/open-g.jpg);
+  background-size:calc(100% * var(--z,1)) auto;background-position:calc(var(--cw,0px) * var(--gx,0) * -1) bottom}
+.ocard--g video{left:calc(-100% * var(--gx,0));width:calc(100% * var(--z,1));height:auto;aspect-ratio:1206/874;object-fit:fill}
+@media(min-width:861px){
+  .ocard--p{background-image:url(../assets/app/open-p.jpg)}
+  .ocard--v{background-image:url(../assets/app/open-v.jpg)}
+}
+@media(max-width:860px){
+  .ocard--p{background-image:url(../assets/app/sm/open-p.jpg)}
+  .ocard--v{background-image:url(../assets/app/sm/open-v.jpg)}
+}
+.ochip{position:absolute;left:4.4%;bottom:7%;z-index:1;display:inline-flex;align-items:baseline;gap:.45em;
+  padding:.42em .85em;border-radius:999px;white-space:nowrap;
+  font-size:clamp(11px,calc(var(--cw,330px) * .034),15px);line-height:1.2;letter-spacing:-.01em;
+  color:rgba(255,255,255,.82);background:rgba(15,17,21,.52);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:var(--o-chip,1)}
+.ochip b{font-weight:700;color:#fff}
+.oits{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:var(--o-its,0)}
+
+@media(max-width:860px){
+  .beat[data-beat="open"]{--open-len:3.4}
+  .open.hero{bottom:auto;height:calc(var(--vh0,100svh) - var(--bar));
+    grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;
+    padding:clamp(20px,calc(var(--vh0,100vh) * .034),36px) 0 45px}
+  .open .hero__say{align-self:start;translate:0 var(--o-say-y,0px)}
+  .open .hero__cta{margin-top:24px}
+  .open__slot{justify-self:center;width:min(100%,560px);height:calc(100% - 28px)}
+}
+
 .hero{display:grid;
   grid-template-columns:clamp(360px,38vw,580px) minmax(0,var(--dev-w));
   justify-content:start;
   gap:clamp(20px,3vw,56px);align-items:center}
-@media(min-width:861px){
-  .stage__in.hero{
-    margin-left:calc((100% - var(--wrap)) / 2);margin-right:0;
-    width:calc(var(--wrap) + (100% - var(--wrap)) / 2 - 24px)}
-  main > .stage:first-child{padding-block:clamp(40px,calc(var(--vh0,100vh) * .066),80px)}
-}
 .hero h1{font-size:var(--t-hero)}
 .hero__lede{font-size:var(--t-lede);color:var(--ink-2);margin-top:24px;max-width:34ch}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:34px}
-main > .stage:first-child{position:relative}
-.hero__balloons{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.hero__say,.hero__box,.hero__down{z-index:2}
-.hero__say,.hero__down b{text-shadow:0 0 2px var(--bg),0 0 5px var(--bg),0 0 10px var(--bg)}
-.hero__say .mark{text-shadow:none}
-main > .stage.is-over{cursor:grab}
-main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
-.duo2{position:relative;width:100%;aspect-ratio:100/100}
-.mock{position:absolute}
-.mock__frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.mock__scr{position:absolute;left:0;top:0;z-index:1;
-  overflow:hidden;transform-origin:0 0;border-radius:11px}
-.mock__scr img,.mock__scr video{width:100%;height:100%;object-fit:cover;display:block}
-.mock--its{right:0;top:0;width:56%;aspect-ratio:338/532;z-index:2}
-.mock--its .mock__scr{width:230.94px;height:502.10px;
-  transform:scale(var(--s,1))
-    matrix3d(.841749,-.039014,0,-.00014803,-.215135,.920743,0,-.00007882,0,0,1,0,114.079,20.183,0,1)}
-.mock--rec{left:0;top:14%;width:46%;aspect-ratio:320/598;z-index:1}
-.mock--rec .mock__scr{width:251.37px;height:546.50px;
-  transform:scale(var(--s,1))
-    matrix3d(.919778,.140647,0,.00014821,.097739,.968605,0,-.00007617,0,0,1,0,23.925,10.102,0,1)}
-
-.hero{--dev-w:min(740px,52vw,80svh)}
 
 @media(max-width:860px){
-  main > .stage:first-child{min-height:calc(var(--vh0,100svh) - var(--bar));
-    padding-top:clamp(20px,calc(var(--vh0,100vh) * .034),36px);padding-bottom:45px;align-content:stretch}
-  .hero{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:0;
-    text-align:center;justify-items:center}
-  .hero__say{align-self:center}
+  .hero{gap:0;text-align:center;justify-items:center}
   .hero h1{font-size:min(clamp(38px,11.5vw,54px),8.2vh);margin-top:12px!important}
   .hero__lede{display:none}
   .hero__cta{margin-top:32px;justify-content:center}
-  .hero__box{display:none}
 }
 
+@media(min-width:561px) and (max-width:860px) and (max-height:560px){
+  .open.hero{grid-template-columns:clamp(360px,38vw,580px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+    padding:14px 0 24px}
+  .open .hero__say{align-self:center;translate:none}
+  .open .hero__cta{margin-top:18px}
+  .open__slot{height:100%}
+  .open .hero__down{grid-column:1 / -1}
+}
 @media(max-width:860px) and (max-height:560px){
-  main > .stage:first-child{padding-top:14px;padding-bottom:24px}
-  .hero__cta{margin-top:18px}
   .hero__down{gap:10px}
   .hero__down svg{width:34px;height:14px}
   .seq .seq__in{grid-template-columns:minmax(0,1fr) minmax(0,var(--dev-w));
@@ -630,14 +785,14 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
       JAMIT
     </a>
     <nav class="top__nav">
-      <a href="#how" class="m--hide">How it works</a>
+      <a href="#how0" class="m--hide">How it works</a>
       <a href="#more" class="m--hide">Features</a>
       <div class="lang" role="group" aria-label="Language">
         <a href="/" lang="ko" hreflang="ko">KO</a>
         <span aria-hidden="true">·</span>
         <a href="/en/" lang="en" hreflang="en" aria-current="page">EN</a>
         <span aria-hidden="true">·</span>
-        <a href="/ja/" lang="ja" hreflang="ja">JA</a>
+        <a href="/ja/" lang="ja" hreflang="ja">JP</a>
       </div>
       <div class="stores">
         <a class="badge" data-cta="header" href="https://apps.apple.com/kr/app/jamit-%EB%82%98%EB%A7%8C%EC%9D%98-%EC%97%B0%EC%A3%BC%EA%B0%80-%EC%9A%B0%EB%A6%AC%EC%9D%98-%ED%95%A9%EC%A3%BC%EB%A1%9C/id6801850526" target="_blank" rel="noopener"><img src="../assets/app-store.webp" width="336" height="112" alt="Download on the App Store" decoding="async"></a>
@@ -649,62 +804,31 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
 
 <main id="top">
 
-<section class="stage" data-theme="paper">
-  <canvas class="hero__balloons" aria-hidden="true"></canvas>
-  <div class="stage__in hero">
-    <div class="rise hero__say">
-      <p class="kick">JAMIT</p>
-      <h1 style="margin-top:16px">Your track,<br>our <span class="mark">jam</span>.</h1>
-      <p class="hero__lede">
-        Play just your part and upload it —<br>
-        JAMIT turns it into <b>one jam video</b>.
-      </p>
-      <div class="hero__cta">
-        <a class="badge" data-cta="hero" href="https://apps.apple.com/kr/app/jamit-%EB%82%98%EB%A7%8C%EC%9D%98-%EC%97%B0%EC%A3%BC%EA%B0%80-%EC%9A%B0%EB%A6%AC%EC%9D%98-%ED%95%A9%EC%A3%BC%EB%A1%9C/id6801850526" target="_blank" rel="noopener"><img src="../assets/app-store.webp" width="336" height="112" alt="Download on the App Store" decoding="async"></a>
-        <a class="badge" data-cta="hero" data-store="playstore" href="https://play.google.com/store/apps/details?id=kr.jamit.app&amp;hl=en" target="_blank" rel="noopener"><img src="../assets/google-play.webp" width="379" height="112" alt="Get it on Google Play" decoding="async"></a>
-      </div>
-    </div>
-    <div class="rise hero__box">
-      <div class="duo2">
-        <div class="mock mock--rec" data-base="320">
-          <div class="mock__scr">
-            <picture>
-              <source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-              <img src="../assets/app/hero-rec.jpg" alt="Recording your part" decoding="async">
-            </picture>
-          </div>
-          <picture>
-            <source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-            <img class="mock__frame" src="../assets/app/frame-b.png" alt="" aria-hidden="true" decoding="async">
-          </picture>
-        </div>
-        <div class="mock mock--its" data-base="338">
-          <div class="mock__scr">
-            <div class="shot is-on" data-src="../assets/app/hero-its.mp4">
-              <video muted loop playsinline preload="none" data-poster="../assets/app/hero-its.jpg"
-                     aria-label="An Its playing several people’s tracks together on one screen"></video>
-            </div>
-          </div>
-          <picture>
-            <source media="(max-width:860px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-            <img class="mock__frame" src="../assets/app/frame.png" alt="" aria-hidden="true" decoding="async">
-          </picture>
-        </div>
-      </div>
-    </div>
-    <div class="hero__down" aria-hidden="true">
-      <b>Scroll down</b>
-      <svg viewBox="0 0 40 16" fill="none" stroke="currentColor"
-           stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2 2 20 14 38 2"/>
-      </svg>
-    </div>
-  </div>
-</section>
-
 <section id="how" data-theme="paper">
-  <div class="seq">
+  <div class="seq is-opening">
     <div class="seq__pin">
+     <div class="open hero">
+      <div class="hero__say">
+        <p class="kick">JAMIT</p>
+        <h1 style="margin-top:16px">Your track,<br>our <span class="mark">jam</span>.</h1>
+        <p class="hero__lede">
+          Play just your part and upload it —<br>
+          JAMIT turns it into <b>one jam video</b>.
+        </p>
+        <div class="hero__cta">
+          <a class="badge" data-cta="hero" href="https://apps.apple.com/kr/app/jamit-%EB%82%98%EB%A7%8C%EC%9D%98-%EC%97%B0%EC%A3%BC%EA%B0%80-%EC%9A%B0%EB%A6%AC%EC%9D%98-%ED%95%A9%EC%A3%BC%EB%A1%9C/id6801850526" target="_blank" rel="noopener"><img src="../assets/app-store.webp" width="336" height="112" alt="Download on the App Store" decoding="async"></a>
+          <a class="badge" data-cta="hero" data-store="playstore" href="https://play.google.com/store/apps/details?id=kr.jamit.app&amp;hl=en" target="_blank" rel="noopener"><img src="../assets/google-play.webp" width="379" height="112" alt="Get it on Google Play" decoding="async"></a>
+        </div>
+      </div>
+      <div class="open__slot" aria-hidden="true"></div>
+      <div class="hero__down" aria-hidden="true">
+        <b>Scroll down</b>
+        <svg viewBox="0 0 40 16" fill="none" stroke="currentColor"
+             stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 2 20 14 38 2"/>
+        </svg>
+      </div>
+     </div>
      <div class="seq__in">
       <div class="acc">
         <h2>From a solo track<br>to a <span class="mark">jam</span></h2>
@@ -749,6 +873,12 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
       </div>
       <div class="dev">
         <div class="dev__scr">
+          <div class="oshot" role="img" aria-label="Three people’s tracks coming together on one jam screen">
+            <div class="ocard ocard--g"><video muted loop playsinline preload="auto" data-src="../assets/app/open-g.mp4"></video><span class="ochip"><b>Minjae</b>Electric guitar</span></div>
+            <div class="ocard ocard--p"><video muted loop playsinline preload="auto" data-src="../assets/app/open-p.mp4"></video><span class="ochip"><b>012</b>Piano</span></div>
+            <div class="ocard ocard--v"><video muted loop playsinline preload="auto" data-src="../assets/app/open-v.mp4"></video><span class="ochip"><b>윤강</b>Lead vocal</span></div>
+            <video class="oits" muted loop playsinline preload="auto" data-src="../assets/app/its-a.mp4"></video>
+          </div>
           <div class="shot shot--first is-on" data-shot="0" data-src="../assets/app/record.mp4" data-genie>
             <video muted loop playsinline preload="none" data-poster="../assets/app/record.jpg"
                    aria-label="Recording your part"></video>
@@ -788,7 +918,8 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
      </div>
     </div>
     <div class="seq__beats" aria-hidden="true">
-      <div class="beat" data-beat="0"></div>
+      <div class="beat" data-beat="open"></div>
+      <div class="beat" data-beat="0" id="how0"></div>
       <div class="beat" data-beat="1"></div>
       <div class="beat" data-beat="2"></div>
       <div class="beat" data-beat="3"></div>
@@ -815,11 +946,95 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
                  sizes="(max-width:860px) 258px, 460px"
                  alt="List of invite-only Spaces" loading="lazy" decoding="async">
           </div>
-          <div class="shot" data-shot="2">
-            <img src="../assets/app/tour-chat.jpg"
-                 srcset="../assets/app/sm/tour-chat.jpg 780w, ../assets/app/tour-chat.jpg 1040w"
-                 sizes="(max-width:860px) 258px, 460px"
-                 alt="Group chat with your bandmates" loading="lazy" decoding="async">
+          <div class="shot" data-shot="2" data-src="../assets/app/its-a.mp4">
+            <div class="flow" id="flow" role="img" aria-label="Sending an Its to a group chat">
+              <div class="its">
+                <video muted loop playsinline preload="none" data-poster="../assets/app/its-a.jpg"></video>
+                <div class="like">
+                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <div class="menu">
+                  <div class="menu__it" data-press="chat">
+                    <svg viewBox="0 0 24 24"><path d="M21 3 3 10.6l7 3.4 3.4 7L21 3z"/><path d="M10 14 21 3"/></svg>
+                    채팅으로 보내기
+                  </div>
+                  <div class="menu__it">
+                    <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    링크 공유
+                  </div>
+                </div>
+                <div class="dim"></div>
+                <div class="sheet">
+                  <div class="sheet__grab"></div>
+                  <div class="sheet__nav">채팅으로 보내기<span class="sheet__close">닫기</span></div>
+                  <div class="sheet__search">
+                    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                    닉네임 검색
+                  </div>
+                  <div class="sheet__list">
+                    <div class="sheet__lbl">최근 대화</div>
+                    <div class="to to--pick">
+                      <div class="face face--3"><i class="av">하</i><i class="av">청</i><i class="av">리</i></div>
+                      <div class="to__name">목요일 밤 합주팀</div>
+                      <div class="send" data-press="send">보내기</div>
+                      <div class="sent">보냄</div>
+                    </div>
+                    <div class="to">
+                      <div class="face"><i class="av">하</i></div>
+                      <div class="to__name">하모닉스</div>
+                      <div class="send">보내기</div>
+                    </div>
+                    <div class="to">
+                      <div class="face"><i class="av">청</i></div>
+                      <div class="to__name">청음</div>
+                      <div class="send">보내기</div>
+                    </div>
+                    <div class="to">
+                      <div class="face"><i class="av">리</i></div>
+                      <div class="to__name">리버브</div>
+                      <div class="send">보내기</div>
+                    </div>
+                  </div>
+                  <div class="toast">보냈어요</div>
+                </div>
+              </div>
+
+              <div class="chat">
+                <div class="chat__top">
+                  <img data-src="../assets/app/tour-chat.jpg"
+                       data-srcset="../assets/app/sm/tour-chat.jpg 780w, ../assets/app/tour-chat.jpg 1040w"
+                       sizes="(max-width:860px) 258px, 460px" alt="" decoding="async">
+                </div>
+                <div class="mine pop">
+                  <span class="time">오후 8:49</span>
+                  <div class="card">
+                    <div class="card__th"></div>
+                    <div class="card__tx">
+                      <span class="card__k">공유된 잇츠</span>
+                      <span class="card__t">wave to earth - bad</span>
+                      <span class="card__a">Minjae</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="grp g1 pop" style="top:498.5px">
+                  <i class="av">청</i>
+                  <span class="grp__nm">청음</span>
+                  <div class="grp__ln"><span class="bub">피아노는 제가 한 번 더 올려 볼게요</span><span class="time">오후 9:05</span></div>
+                </div>
+                <div class="grp g2 pop" style="top:556px">
+                  <i class="av">하</i>
+                  <span class="grp__nm">하모닉스</span>
+                  <div class="grp__ln"><span class="bub">밴드 곡 하나 더 해요</span><span class="time">오후 9:22</span></div>
+                </div>
+                <div class="chat__bot">
+                  <img data-src="../assets/app/tour-chat.jpg"
+                       data-srcset="../assets/app/sm/tour-chat.jpg 780w, ../assets/app/tour-chat.jpg 1040w"
+                       sizes="(max-width:860px) 258px, 460px" alt="" decoding="async">
+                </div>
+              </div>
+
+              <div class="tap"></div>
+            </div>
           </div>
           <div class="shot" data-shot="3">
             <img src="../assets/app/tour-my.jpg"
@@ -857,7 +1072,7 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
     <div class="seq__beats" aria-hidden="true">
       <div class="beat" data-beat="0"></div>
       <div class="beat" data-beat="1"></div>
-      <div class="beat" data-beat="2"></div>
+      <div class="beat" data-beat="2" data-steps="8"></div>
       <div class="beat" data-beat="3"></div>
     </div>
   </div>
@@ -1069,7 +1284,7 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
   function ease(x){ return x * x * (3 - 2 * x); }
 
   function beatAt(el, base){
-    if (!PHONE) return base;
+    if (!PHONE && !(el && el.hasAttribute('data-steps'))) return base;
     var h = el ? el.getBoundingClientRect().height : 0;
     if (!h) return base;
     var v = 1 - (1 - base) * window.innerHeight / h;
@@ -1368,11 +1583,15 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
         if (q >= 0) { i = k; p = q; }
       }
       if (rail && stack) {
-        var sr = seq.getBoundingClientRect();
-        var run = seq.offsetHeight - window.innerHeight;
-        var t = run > 0 ? -sr.top / run : 0;
+        var y = -seq.getBoundingClientRect().top, vh = window.innerHeight, t = 0, end = 0;
+        for (var b = 0; b < beats.length - 1; b++) {
+          end += beats[b].offsetHeight;
+          var f = (y - (end - vh)) / vh;
+          t += f < 0 ? 0 : f > 1 ? 1 : f;
+        }
+        t /= (beats.length - 1) || 1;
         var span = stack.offsetHeight - rail.offsetHeight;
-        rail.style.top = Math.round(span * (t < 0 ? 0 : t > 1 ? 1 : t)) + 'px';
+        rail.style.top = Math.round(span * t) + 'px';
       }
       var AT = beatAt(beats[i], ATB);
       var u = (i < shots.length - 1 && p > AT) ? (p - AT) / (1 - AT) : 0;
@@ -1388,18 +1607,214 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
     onScroll();
   });
 
-  var mocks = [].slice.call(document.querySelectorAll('.mock'));
-  if (mocks.length) {
-    var fitMock = function(){
-      mocks.forEach(function(m){
-        var w = m.getBoundingClientRect().width;
-        var base = parseFloat(m.dataset.base) || 338;
-        if (w) m.style.setProperty('--s', (w / base).toFixed(5));
+  (function(){
+    var scr = document.getElementById('flow');
+    var hole = scr.closest('.dev__scr'), shot = scr.closest('.shot'), seq = scr.closest('.seq');
+    var beat = seq.querySelector('.beat[data-beat="' + shot.dataset.shot + '"]');
+    var vid = scr.querySelector('video'), tap = scr.querySelector('.tap');
+    var miChat = scr.querySelector('[data-press="chat"]'), send = scr.querySelector('[data-press="send"]');
+    var ATB = parseFloat(seq.dataset.at) || 0.60;
+    var N = 8, CHAT = 5;
+    var applied = 0, wanted = 0, timers = [], pauseT = 0, chatAt = 0;
+
+    function fit(){ scr.style.setProperty('--k', hole.clientWidth / 440); }
+    new ResizeObserver(fit).observe(hole);
+    fit();
+
+    var near = new IntersectionObserver(function(es){
+      if (!es.some(function(e){ return e.isIntersecting; })) return;
+      [].forEach.call(scr.querySelectorAll('img[data-src]'), function(im){
+        im.srcset = im.dataset.srcset; im.src = im.dataset.src;
       });
+      near.disconnect();
+    }, {rootMargin: Math.round(window.innerHeight * 2) + 'px 0px'});
+    near.observe(beat);
+
+    function center(el){
+      var x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+      while (el && el !== scr){ x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+      return [x, y];
+    }
+    var spot = {
+      1: function(){ return [398.5, 692.5]; },
+      2: function(){ return [398.5, 749.4]; },
+      3: function(){ return center(miChat); },
+      4: function(){ return center(send); }
     };
-    addEventListener('resize', fitMock, {passive:true});
-    fitMock();
-  }
+    var pressEl = { 3: miChat, 4: send };
+
+    function apply(k){
+      if (k >= CHAT && applied < CHAT) chatAt = Date.now();
+      applied = k;
+      var c = scr.classList;
+      c.toggle('is-liked', k >= 1);
+      c.toggle('is-menu', k === 2);
+      c.toggle('is-sheet', k >= 3);
+      c.toggle('is-sent', k >= 4);
+      c.toggle('is-chat', k >= CHAT);
+      c.toggle('is-r1', k >= 6);
+      c.toggle('is-r2', k >= 7);
+      clearTimeout(pauseT); pauseT = 0;
+      if (k >= CHAT) pauseT = setTimeout(function(){ pauseT = 0; vid.pause(); }, 700);
+      else if (shot.classList.contains('is-on')) play(vid);
+    }
+
+    function clearTap(){
+      timers.forEach(clearTimeout); timers = [];
+      tap.className = 'tap';
+      miChat.classList.remove('is-press'); send.classList.remove('is-press');
+    }
+
+    function go(k){
+      clearTap();
+      if (!still && k > CHAT){
+        if (applied < CHAT) apply(CHAT);
+        var wait = chatAt + 800 - Date.now();
+        if (wait > 0){ timers.push(setTimeout(function(){ apply(k); }, wait)); return; }
+      }
+      if (still || k <= applied || !spot[k]){ apply(k); return; }
+      if (k > applied + 1) apply(k - 1);
+      var p = spot[k](), el = pressEl[k];
+      tap.style.setProperty('--x', p[0] + 'px');
+      tap.style.setProperty('--y', p[1] + 'px');
+      void tap.offsetWidth;
+      tap.classList.add('is-in');
+      timers.push(setTimeout(function(){ tap.classList.add('is-down'); if (el) el.classList.add('is-press'); }, 260));
+      timers.push(setTimeout(function(){ tap.classList.remove('is-down'); if (el) el.classList.remove('is-press'); apply(k); }, 400));
+      timers.push(setTimeout(function(){ tap.classList.add('is-out'); }, 560));
+    }
+
+    var onScroll = function(){
+      var p = prog(beat) / beatAt(beat, ATB);
+      var k = p <= 0 ? 0 : Math.min(N - 1, Math.floor(p * N));
+      if (k !== wanted){ wanted = k; go(k); }
+    };
+    vid.addEventListener('play', function(){ if (applied >= CHAT && !pauseT) vid.pause(); });
+    addEventListener('scroll', onScroll, {passive:true});
+    addEventListener('resize', onScroll, {passive:true});
+    onScroll();
+  })();
+
+  (function(){
+    var seq = document.querySelector('#how .seq');
+    var narrow = matchMedia('(max-width:860px)');
+    var lying = matchMedia('(min-width:561px) and (max-width:860px) and (max-height:560px)');
+    var beat = seq.querySelector('.beat[data-beat="open"]');
+    var scr = seq.querySelector('.dev__scr'), slot = seq.querySelector('.open__slot');
+    var h1 = seq.querySelector('.open h1');
+    var cards = [].slice.call(seq.querySelectorAll('.ocard'));
+    var vids = cards.map(function(c){ return c.querySelector('video'); });
+    var its = seq.querySelector('.oits');
+    var AR = 1206 / 874, AR0 = 1.48, Z0 = 1 / .88, TILT = [0, 7, -8];
+
+    function load(v, i){ if (!v.src) v.src = PHONE && i ? smSrc(v.dataset.src) : v.dataset.src; }
+
+    function seg(t, a, b){ return t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a); }
+    function mix(a, b, k){ return a + (b - a) * k; }
+    function rmix(P, Q, k){
+      return {x:mix(P.x,Q.x,k), y:mix(P.y,Q.y,k), w:mix(P.w,Q.w,k), h:mix(P.h,Q.h,k)};
+    }
+    function run(v, on){
+      if (on) { if (v.paused) play(v); } else if (!v.paused) v.pause();
+    }
+
+    var raf = 0, sayY = 0;
+    function draw(){
+      raf = 0;
+      var vh = window.innerHeight, r = beat.getBoundingClientRect();
+      var t = -r.top / (r.height - vh / 2);
+      t = t < 0 ? 0 : t;
+      var on = t < 1;
+      seq.classList.toggle('is-opening', on);
+      if (!on) { vids.concat(its).forEach(function(v){ run(v, false); }); return; }
+      (t > 0 ? vids.concat(its) : [vids[0]]).forEach(load);
+
+      var STACK = narrow.matches && !lying.matches;
+      var S = scr.getBoundingClientRect(), L = slot.getBoundingClientRect();
+      var cw = S.width, ch = S.height / 3, gap = Math.max(8, cw * .03);
+
+      var aw = Math.min(L.width, L.height * AR0), ah = STACK ? Math.min(L.height, aw) : aw / AR0;
+      var A0 = {x: STACK ? L.left + (L.width - aw) / 2 : L.right - aw,
+                y: L.top + (L.height - ah) / 2, w: aw, h: ah};
+
+      var bw = cw, bx = S.left, by;
+      if (STACK) {
+        var top = h1.getBoundingClientRect().bottom - sayY + 22;
+        var hc0 = Math.min((vh - top - 20 - 2 * gap) / 3, ch * .92, (window.innerWidth - 32) / AR);
+        bw = hc0 * AR; bx = (window.innerWidth - bw) / 2; by = top;
+      }
+      var h0 = bw / AR0, hc = bw / AR;
+      if (!STACK) by = S.top + (S.height - (h0 + 2 * hc + 2 * gap)) / 2;
+      var B = [{x:bx, y:by, w:bw, h:h0},
+               {x:bx, y:by + h0 + gap, w:bw, h:hc},
+               {x:bx, y:by + h0 + hc + 2 * gap, w:bw, h:hc}];
+      var wa = bw * 1.1, xr = window.innerWidth - wa * 1.1 - 8;
+      var A = [A0,
+               {x:Math.min(bx + bw * .30, xr), y:vh + 24, w:wa, h:wa / AR},
+               {x:Math.max(bx - bw * .34, 8), y:vh + 24 + hc * .5, w:wa, h:wa / AR}];
+
+      var k = [ease(seg(t, .02, .44)), ease(seg(t, .10, .47)), ease(seg(t, .17, .52))];
+      var d = ease(seg(t, .55, .68));
+      var u = its.readyState >= 2 ? (STACK ? seg(t, .71, .82) : seg(t, .69, .80)) : 0;
+      var rs = cw * .12;
+
+      cards.forEach(function(c, i){
+        var R = rmix(rmix(A[i], B[i], k[i]), {x:S.left, y:S.top + i * ch, w:cw, h:ch}, d);
+        var rc = Math.max(10, R.w * .045), ri = mix(rc, 0, d), ro = mix(rc, rs, d);
+        c.style.width = R.w.toFixed(2) + 'px';
+        c.style.height = R.h.toFixed(2) + 'px';
+        c.style.transform = 'translate3d(' + (R.x - S.left).toFixed(2) + 'px,'
+          + (R.y - S.top).toFixed(2) + 'px,0) rotate(' + (TILT[i] * (1 - k[i])).toFixed(2) + 'deg)';
+        c.style.borderRadius = i === 0 ? ro + 'px ' + ro + 'px ' + ri + 'px ' + ri + 'px'
+          : i === 2 ? ri + 'px ' + ri + 'px ' + ro + 'px ' + ro + 'px' : ri + 'px';
+        c.style.setProperty('--cw', R.w.toFixed(1) + 'px');
+      });
+      var R0 = rmix(A[0], B[0], k[0]), f = Math.max(1, AR0 * R0.h / R0.w);
+      cards[0].style.setProperty('--z', (mix(Z0, 1, d) * f).toFixed(4));
+      cards[0].style.setProperty('--gx', (f - 1).toFixed(4));
+
+      var st = seq.style;
+      st.setProperty('--o-sh', (1 - d).toFixed(3));
+      st.setProperty('--o-chip', (1 - seg(t, .55, .62)).toFixed(3));
+      st.setProperty('--o-frame', (STACK ? seg(t, .645, .71) : seg(t, .57, .68)).toFixed(3));
+      sayY = STACK ? -Math.max(0, by - S.top) * d : 0;
+      st.setProperty('--o-say-y', sayY.toFixed(1) + 'px');
+      st.setProperty('--o-say', STACK ? (1 - seg(t, .55, .64)).toFixed(3) : '1');
+      st.setProperty('--o-its', u.toFixed(3));
+      st.setProperty('--o-mark', ease(seg(t, .22, .50)).toFixed(3));
+      var dn = (1 - seg(t, .03, .16)).toFixed(3);
+      st.setProperty('--o-down', dn);
+      st.setProperty('--o-cta', STACK ? dn : '1');
+      seq.classList.toggle('is-ctaoff', STACK && t >= .16);
+      seq.classList.toggle('is-docked', d >= 1);
+
+      vids.forEach(function(v, i){
+        if (u >= 1) { run(v, false); return; }
+        if (!v.paused || !v.src) return;
+        if (i < 2 && !its.paused && v.readyState >= 1) v.currentTime = its.currentTime;
+        play(v);
+      });
+      if (t > .6) {
+        var len = its.duration || 0, lag = len ? (vids[0].currentTime - its.currentTime) % len : 0;
+        if (lag > len / 2) lag -= len; else if (lag < -len / 2) lag += len;
+        if (its.readyState >= 1 && (its.paused || u === 0) && Math.abs(lag) > .1)
+          its.currentTime = vids[0].currentTime;
+        if (its.paused) play(its);
+      } else run(its, false);
+    }
+    function ask(){ if (!raf) raf = requestAnimationFrame(draw); }
+    addEventListener('scroll', ask, {passive:true});
+    addEventListener('resize', ask, {passive:true});
+    addEventListener('load', ask);
+    its.addEventListener('loadeddata', ask);
+    vids[1].addEventListener('loadedmetadata', function(){ vids[1].currentTime = vids[0].currentTime; });
+    document.fonts.ready.then(ask);
+    new ResizeObserver(ask).observe(beat);
+    seq.querySelector('.acc').addEventListener('focusin', function(){
+      if (seq.classList.contains('is-opening')) document.getElementById('how0').scrollIntoView();
+    });
+    draw();
+  })();
 
   if (/[?&]debug=1/.test(location.search)) {
     var box = document.createElement('div');
@@ -1447,9 +1862,10 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
   });
 
   var seenOnce = {};
+  var reachName = new Map();
   var reachWatch = new IntersectionObserver(function(es){
     es.forEach(function(e){
-      var id = e.target.id;
+      var id = reachName.get(e.target);
       if (!e.isIntersecting || seenOnce[id]) return;
       seenOnce[id] = 1;
       tap('reach_' + id);
@@ -1457,8 +1873,8 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
     });
   }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
   ['how','more','detail','download'].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) reachWatch.observe(el);
+    var el = document.getElementById(id === 'how' ? 'how0' : id);
+    if (el) { reachName.set(el, id); reachWatch.observe(el); }
   });
 
   var cal = document.querySelector('.cal');
@@ -1711,364 +2127,6 @@ main > .stage.is-grab,main > .stage.is-grab *{cursor:grabbing}
     if(still && !AUTOPLAY_ALWAYS) return;
     var p = v.play();
     if(p && p.catch) p.catch(function(){});
-  }
-})();
-</script>
-
-<script>
-(function(){
-  'use strict';
-  var net = navigator.connection;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (net && net.saveData)) return;
-  if (!window.ResizeObserver) return;
-
-  var stage = document.querySelector('main > .stage:first-child');
-  function away(){ return stage.getBoundingClientRect().bottom < innerHeight / 2; }
-
-  var kinds = [
-    {src:'../assets/stickers/drum.webp',   s:1.12},
-    {src:'../assets/stickers/guitar.webp', s:1.2},
-    {src:'../assets/stickers/piano.webp',  s:1.3},
-    {src:'../assets/stickers/record.webp', s:1.0},
-    {src:'../assets/stickers/notes.webp',  s:.74},
-    {src:'../assets/stickers/phones.webp', s:.84}
-  ];
-
-  function boot(){
-    if (away()) return;
-    var images = Promise.all(kinds.map(function(k){
-      var im = new Image();
-      im.src = k.src;
-      return im.decode().then(function(){ k.img = im; }, function(){});
-    }));
-    var s = document.createElement('script');
-    s.src = '../assets/vendor/matter-0.19.0.min.js';
-    s.onload = function(){ images.then(balloons); };
-    document.head.appendChild(s);
-  }
-  if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
-
-  function balloons(){
-    var M = window.Matter, Bod = M.Bodies, Body = M.Body, Comp = M.Composite;
-    var cv = stage.querySelector('.hero__balloons'), ctx = cv.getContext('2d');
-    var SKIP = 'a,button,.hero__cta,.hero__box,.hero__down';
-    var P = {lift:-.5, bounce:.12, friction:.2, airDrag:.03, density:.0008,
-      spring:.1, damping:.09, hitGain:.008, hitMax:.03};
-    var STEP = 1000 / 60, MAXV = 42, DEPTH = 320, BASE_MAX = 120, SIZE_LO = .86, SIZE_HI = 1.12;
-
-    kinds = kinds.filter(function(k){ return k.img; });
-    if (!kinds.length || away()) return;
-
-    var engine = M.Engine.create(), world = engine.world;
-    engine.gravity.y = P.lift;
-    var RISE = -P.lift * engine.gravity.scale * STEP * STEP / P.airDrag;
-
-    var W = 0, H = 0, dpr = 1, walls = [], items = [], queue = [];
-    var drag = null, mouse = null, running = false, visible = true, raf = 0, last = 0, acc = 0, lerp = 0, simT = 0;
-
-    function cross(o, a, b){ return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); }
-    function chain(c, p){
-      while (c.length > 1 && cross(c[c.length - 2], c[c.length - 1], p) <= 0) c.pop();
-      c.push(p);
-    }
-
-    function shape(k){
-      var n = 96, im = k.img, r = im.naturalWidth / im.naturalHeight;
-      var w = r >= 1 ? n : Math.round(n * r), h = r >= 1 ? Math.round(n / r) : n;
-      var c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      var g = c.getContext('2d');
-      g.drawImage(im, 0, 0, w, h);
-      var d = g.getImageData(0, 0, w, h).data, a = new Uint8Array(w * h), pts = [], x, y, i;
-      for (y = 0; y < h; y++) {
-        var L = -1, R = -1;
-        for (x = 0; x < w; x++) {
-          a[y * w + x] = d[(y * w + x) * 4 + 3];
-          if (a[y * w + x] > 60) { if (L < 0) L = x; R = x; }
-        }
-        if (L >= 0) pts.push({x:L, y:y}, {x:R + 1, y:y}, {x:L, y:y + 1}, {x:R + 1, y:y + 1});
-      }
-      pts.sort(function(p, q){ return p.x - q.x || p.y - q.y; });
-      var lo = [], up = [];
-      for (i = 0; i < pts.length; i++) chain(lo, pts[i]);
-      for (i = pts.length - 1; i >= 0; i--) chain(up, pts[i]);
-      var hl = lo.slice(0, -1).concat(up.slice(0, -1));
-      while (hl.length > 14) {
-        var mi = 0, ma = Infinity;
-        for (i = 0; i < hl.length; i++) {
-          var ar = Math.abs(cross(hl[(i - 1 + hl.length) % hl.length], hl[i], hl[(i + 1) % hl.length]));
-          if (ar < ma) { ma = ar; mi = i; }
-        }
-        hl.splice(mi, 1);
-      }
-      k.hull = hl.map(function(q){ return {x:q.x / w - .5, y:q.y / h - .5}; });
-      k.mask = {a:a, w:w, h:h};
-      k.ar = im.naturalHeight / im.naturalWidth;
-    }
-
-    function bake(k){
-      var w = Math.round(BASE_MAX * SIZE_HI * k.s * dpr), h = Math.round(w * k.ar), px = Math.max(w, h);
-      var pad = Math.round(px * .09), m = Math.max(w, h);
-      var s = document.createElement('canvas');
-      s.width = w; s.height = h;
-      var gs = s.getContext('2d');
-      gs.drawImage(k.img, 0, 0, w, h);
-      gs.globalCompositeOperation = 'source-atop';
-      var hi = gs.createRadialGradient(w * .34, h * .28, 0, w * .34, h * .28, m * .62);
-      hi.addColorStop(0, 'rgba(255,255,255,.5)');
-      hi.addColorStop(.45, 'rgba(255,255,255,.1)');
-      hi.addColorStop(1, 'rgba(255,255,255,0)');
-      gs.fillStyle = hi; gs.fillRect(0, 0, w, h);
-      var sh = gs.createRadialGradient(w * .6, h * .7, m * .12, w * .6, h * .7, m * .78);
-      sh.addColorStop(0, 'rgba(20,26,40,0)');
-      sh.addColorStop(1, 'rgba(20,26,40,.38)');
-      gs.fillStyle = sh; gs.fillRect(0, 0, w, h);
-      var sp = gs.createRadialGradient(w * .3, h * .22, 0, w * .3, h * .22, m * .1);
-      sp.addColorStop(0, 'rgba(255,255,255,.9)');
-      sp.addColorStop(1, 'rgba(255,255,255,0)');
-      gs.fillStyle = sp; gs.fillRect(0, 0, w, h);
-      var b = document.createElement('canvas');
-      b.width = w + pad * 2; b.height = h + pad * 2;
-      var gb = b.getContext('2d');
-      gb.shadowColor = 'rgba(26,31,43,.2)'; gb.shadowBlur = pad * .8; gb.shadowOffsetY = pad * .45;
-      gb.drawImage(s, pad, pad);
-      k.tex = {img:b, pad:pad, w:w, h:h};
-    }
-
-    function base(){
-      var narrow = matchMedia('(max-width:860px)').matches;
-      return Math.min(Math.max(W * (narrow ? .25 : .068), 84), narrow ? 118 : BASE_MAX, H * .14);
-    }
-
-    function make(k, x, y){
-      var w = base() * k.s * (SIZE_LO + Math.random() * (SIZE_HI - SIZE_LO)), h = w * k.ar;
-      var verts = k.hull.map(function(p){ return {x:p.x * w, y:p.y * h}; });
-      var cen = M.Vertices.centre(verts);
-      var b = Bod.fromVertices(x, y, [verts], {restitution:P.bounce, friction:P.friction,
-        frictionAir:P.airDrag, density:P.density});
-      var it = {k:k, b:b, w:w, h:h, cx:-cen.x, cy:-cen.y, a:0, va:0, phi:0};
-      b.plugin.it = it;
-      return it;
-    }
-
-    function fit(b){
-      var o = b.bounds, dx = Math.max(0, 6 - o.min.x) - Math.max(0, o.max.x - (W - 6));
-      var dy = Math.min(0, H + DEPTH - 6 - o.max.y);
-      if (dx || dy) Body.translate(b, {x:dx, y:dy});
-    }
-
-    function build(){
-      var r = stage.getBoundingClientRect();
-      W = r.width; H = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      if (walls.length) Comp.remove(world, walls);
-      var T = 400, o = {isStatic:true, friction:.6, restitution:.1}, bot = H + DEPTH, top = -H;
-      walls = [
-        Bod.rectangle(W / 2, bot + T / 2, W + T * 2, T, o),
-        Bod.rectangle(-T / 2, (top + bot) / 2, T, bot - top, o),
-        Bod.rectangle(W + T / 2, (top + bot) / 2, T, bot - top, o)
-      ];
-      Comp.add(world, walls);
-      items.forEach(function(it){ fit(it.b); });
-    }
-
-    function shuffle(a){
-      for (var i = a.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1)), x = a[i];
-        a[i] = a[j]; a[j] = x;
-      }
-      return a;
-    }
-
-    function launch(){
-      var seq = shuffle(kinds.slice()), n = seq.length, slots = [];
-      for (var i = 0; i < n; i++) slots.push(i);
-      shuffle(slots);
-      seq.forEach(function(k, i){
-        queue.push({k:k, x:(slots[i] + .25 + Math.random() * .5) / n, at:300 + i * 200 + Math.random() * 120});
-      });
-    }
-
-    function spawn(q){
-      if (!q.it) {
-        var bs = base() * q.k.s;
-        q.it = make(q.k, Math.min(Math.max(q.x * W, bs / 2), W - bs / 2), H + bs / 2 + Math.random() * 60);
-        Body.setAngle(q.it.b, (Math.random() - .5) * .6);
-      }
-      var bb = q.it.b.bounds;
-      if (bb.min.y < H) Body.translate(q.it.b, {x:0, y:H + 2 - bb.min.y});
-      fit(q.it.b);
-      if (items.some(function(o){ return M.Bounds.overlaps(o.b.bounds, bb); })) return false;
-      Body.setVelocity(q.it.b, {x:(Math.random() - .5) * .3, y:-RISE});
-      Comp.add(world, q.it.b);
-      items.push(q.it);
-      return true;
-    }
-
-    M.Events.on(engine, 'collisionStart', function(e){
-      e.pairs.forEach(function(p){
-        var A = p.bodyA.parent, B = p.bodyB.parent, n = p.collision.normal;
-        var sp = Math.abs((A.velocity.x - B.velocity.x) * n.x + (A.velocity.y - B.velocity.y) * n.y);
-        if (sp < 1.5) return;
-        [A, B].forEach(function(x){
-          var it = x.plugin.it;
-          if (!it || (drag && drag.it === it)) return;
-          it.phi = Math.atan2(n.y, n.x);
-          it.va -= Math.min(sp * P.hitGain, P.hitMax);
-        });
-      });
-    });
-
-    function wobble(it){
-      var tgt = 0, b = it.b;
-      if (drag && drag.it === it) {
-        var v = b.velocity, sp = Math.hypot(v.x, v.y);
-        if (sp > .6) { tgt = Math.min(sp * .004, .08); it.phi = Math.atan2(v.y, v.x); }
-      }
-      it.va += -P.spring * (it.a - tgt) - P.damping * it.va;
-      it.a += it.va;
-      if (Math.abs(it.a) < 1e-4 && Math.abs(it.va) < 1e-4) it.a = it.va = 0;
-    }
-
-    function step(){
-      simT += STEP;
-      while (queue.length && queue[0].at <= simT && spawn(queue[0])) queue.shift();
-      M.Engine.update(engine, STEP);
-      items = items.filter(function(it){
-        var b = it.b, gone = b.bounds.max.y < -8 || b.bounds.min.y > H + DEPTH;
-        if (gone && !(drag && drag.it === it)) { Comp.remove(world, b); return false; }
-        var v = b.velocity, sp = Math.hypot(v.x, v.y);
-        if (sp > MAXV) Body.setVelocity(b, {x:v.x * MAXV / sp, y:v.y * MAXV / sp});
-        wobble(it);
-        return true;
-      });
-    }
-
-    function draw(t){
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      items.forEach(function(it){
-        var b = it.b, tx = it.k.tex, s = it.w / tx.w;
-        var x = b.position.x + b.velocity.x * t, y = b.position.y + b.velocity.y * t;
-        if (y - Math.max(it.w, it.h) > H) return;
-        ctx.save();
-        ctx.translate(x, y);
-        if (it.a) { ctx.rotate(it.phi); ctx.scale(1 + it.a, 1 - it.a * .85); ctx.rotate(-it.phi); }
-        ctx.rotate(b.angle + b.angularVelocity * t);
-        ctx.translate(it.cx, it.cy);
-        ctx.drawImage(tx.img, -(tx.w / 2 + tx.pad) * s, -(tx.h / 2 + tx.pad) * s, tx.img.width * s, tx.img.height * s);
-        ctx.restore();
-      });
-    }
-
-    function pt(e){
-      var r = stage.getBoundingClientRect();
-      return {x:(e.clientX - r.left) * W / r.width, y:(e.clientY - r.top) * H / r.height};
-    }
-
-    function inside(it, p){
-      var b = it.b, o = b.bounds, ox = b.velocity.x * lerp, oy = b.velocity.y * lerp;
-      if (p.x < o.min.x + ox || p.x > o.max.x + ox || p.y < o.min.y + oy || p.y > o.max.y + oy) return false;
-      var ang = b.angle + b.angularVelocity * lerp, c = Math.cos(ang), s = Math.sin(ang);
-      var dx = p.x - b.position.x - ox, dy = p.y - b.position.y - oy;
-      var m = it.k.mask;
-      var u = Math.floor(((dx * c + dy * s - it.cx) / it.w + .5) * m.w);
-      var v = Math.floor(((dy * c - dx * s - it.cy) / it.h + .5) * m.h);
-      return u >= 0 && v >= 0 && u < m.w && v < m.h && m.a[v * m.w + u] > 60;
-    }
-    function pick(p){
-      for (var i = items.length - 1; i >= 0; i--) if (inside(items[i], p)) return items[i];
-      return null;
-    }
-
-    function frame(now){
-      raf = 0;
-      acc += Math.min(now - (last || now), 50); last = now;
-      var n = 0;
-      while (acc >= STEP && n < 4) { step(); acc -= STEP; n++; }
-      if (n === 4) acc = 0;
-      lerp = acc / STEP;
-      draw(lerp);
-      if (mouse) {
-        var el = document.elementFromPoint(mouse.clientX, mouse.clientY);
-        stage.classList.toggle('is-over', !!el && !el.closest(SKIP) && !!pick(pt(mouse)));
-      }
-      if (!items.length && !queue.length && !drag) return finish();
-      raf = requestAnimationFrame(frame);
-    }
-    function wake(){
-      if (running || !visible) return;
-      running = true; last = 0; acc = 0;
-      raf = requestAnimationFrame(frame);
-    }
-    function sleep(){ running = false; cancelAnimationFrame(raf); raf = 0; }
-
-    var off = new AbortController(), on = {signal:off.signal};
-
-    function finish(){
-      running = false;
-      off.abort(); io.disconnect(); ro.disconnect();
-      stage.classList.remove('is-over', 'is-grab');
-      cv.width = cv.height = 0;
-      kinds = [];
-    }
-
-    function drop(e){
-      if (!drag || e.pointerId !== drag.id) return;
-      Comp.remove(world, drag.con);
-      drag = null;
-      stage.classList.remove('is-grab');
-      wake();
-    }
-
-    build();
-    kinds.forEach(function(k){ shape(k); bake(k); });
-    launch();
-
-    stage.addEventListener('pointerdown', function(e){
-      if (drag || e.button > 0 || e.target.closest(SKIP)) return;
-      var p = pt(e), it = pick(p);
-      if (!it) return;
-      e.preventDefault();
-      stage.setPointerCapture(e.pointerId);
-      items.splice(items.indexOf(it), 1); items.push(it);
-      var b = it.b;
-      var con = M.Constraint.create({pointA:p, bodyB:b, pointB:{x:p.x - b.position.x, y:p.y - b.position.y},
-        stiffness:.2, damping:.1, length:0});
-      Comp.add(world, con);
-      drag = {it:it, con:con, id:e.pointerId};
-      stage.classList.add('is-grab');
-      wake();
-    }, on);
-    stage.addEventListener('touchstart', function(e){
-      if (e.touches.length === 1 && !e.target.closest(SKIP) && pick(pt(e.touches[0]))) e.preventDefault();
-    }, {passive:false, signal:off.signal});
-    stage.addEventListener('pointermove', function(e){
-      if (e.pointerType === 'mouse') mouse = {clientX:e.clientX, clientY:e.clientY};
-      if (drag && e.pointerId === drag.id) {
-        var p = pt(e);
-        drag.con.pointA.x = p.x;
-        drag.con.pointA.y = Math.min(p.y, H + DEPTH / 2);
-      }
-    }, on);
-    stage.addEventListener('pointerup', drop, on);
-    stage.addEventListener('pointercancel', drop, on);
-    stage.addEventListener('lostpointercapture', drop, on);
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) sleep(); else wake(); }, on);
-
-    var io = new IntersectionObserver(function(es){
-      visible = es[es.length - 1].isIntersecting;
-      if (visible) wake(); else sleep();
-    });
-    var ro = new ResizeObserver(function(){
-      var r = stage.getBoundingClientRect();
-      if (Math.abs(r.width - W) < 40 && Math.abs(r.height - H) < 40) return;
-      build(); draw(0); wake();
-    });
-    io.observe(stage);
-    ro.observe(stage, {box:'border-box'});
-    wake();
   }
 })();
 </script>
